@@ -543,7 +543,7 @@ export function PortfolioPage() {
         {/* 2. HERO SECTION (Giant 2-line name behind centered arch portrait) */}
         <section
           id="home"
-          className="relative overflow-hidden pt-6 pb-16 lg:pt-10 lg:pb-24"
+          className="relative overflow-hidden pt-6 pb-28 lg:pt-10 lg:pb-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             {/* Top-left & Top-right plain uppercase micro-text */}
