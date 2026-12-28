@@ -1081,6 +1081,7 @@ export function PortfolioPage() {
                         : "border-white/10 bg-[#0b0d12] hover:border-[#df3328]/50"
                     }`}
                   >
+                    <span className="hidden lg:block absolute -bottom-3 -right-3 h-2 w-2 rounded-full bg-[#df3328] shadow-[0_0_8px_#df3328]" />
                     <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
                       <span>GRADUATION</span>
                       <span className="flex items-center gap-1.5 text-[#df3328]">
@@ -1105,6 +1106,7 @@ export function PortfolioPage() {
                         : "border-white/10 bg-[#0b0d12] hover:border-[#df3328]/50"
                     }`}
                   >
+                    <span className="hidden lg:block absolute -bottom-3 -left-3 h-2 w-2 rounded-full bg-[#df3328] shadow-[0_0_8px_#df3328]" />
                     <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
                       <span>ACADEMY</span>
                       <span className="flex items-center gap-1.5 text-[#df3328]">
@@ -1129,6 +1131,7 @@ export function PortfolioPage() {
                         : "border-white/10 bg-[#0b0d12] hover:border-[#df3328]/50"
                     }`}
                   >
+                    <span className="hidden lg:block absolute -top-3 -right-3 h-2 w-2 rounded-full bg-[#df3328] shadow-[0_0_8px_#df3328]" />
                     <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
                       <span>WEB APP</span>
                       <span className="flex items-center gap-1.5 text-[#df3328]">
@@ -1145,6 +1148,7 @@ export function PortfolioPage() {
 
                   {/* Node 04: Core Stack */}
                   <div className="relative z-10 rounded-2xl border border-white/10 bg-[#0b0d12]/90 p-5">
+                    <span className="hidden lg:block absolute -top-3 -left-3 h-2 w-2 rounded-full bg-[#df3328] shadow-[0_0_8px_#df3328]" />
                     <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
                       <span>CORE STACK</span>
                       <span className="text-[#df3328]">SYS</span>
