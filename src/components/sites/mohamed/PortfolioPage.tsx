@@ -971,27 +971,28 @@ export function PortfolioPage() {
                   ))}
                 </div>
 
-                {/* Center Hub + SVG Connection Lines + 4 Corner Nodes */}
-                <div className="relative grid grid-cols-1 gap-6 py-8 sm:grid-cols-2 lg:gap-x-52 lg:gap-y-24">
-                  {/* SVG Dashed Connector Lines (Desktop) */}
+                {/* Center Hub + SVG Connection Lines + 4 Corner Nodes (visible on mobile & desktop) */}
+                <div className="relative grid grid-cols-2 gap-x-10 gap-y-16 py-6 sm:gap-x-28 sm:gap-y-20 lg:gap-x-52 lg:gap-y-24 lg:py-8">
+                  {/* SVG Dashed Connector Lines (Mobile & Desktop) */}
                   <svg
                     viewBox="0 0 800 380"
+                    preserveAspectRatio="none"
                     fill="none"
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+                    className="pointer-events-none absolute inset-0 block h-full w-full"
                   >
                     {/* Top-Left: Smart Spot */}
                     <line
                       x1="400"
                       y1="190"
-                      x2="220"
-                      y2="82"
+                      x2="200"
+                      y2="78"
                       stroke={
                         activeProject === 0
                           ? "#df3328"
-                          : "rgba(223,51,40,0.28)"
+                          : "rgba(223,51,40,0.35)"
                       }
-                      strokeWidth={activeProject === 0 ? "1.8" : "1.1"}
+                      strokeWidth={activeProject === 0 ? "1.8" : "1.2"}
                       strokeDasharray="6 6"
                       className="animate-dash-flow"
                     />
@@ -999,14 +1000,14 @@ export function PortfolioPage() {
                     <line
                       x1="400"
                       y1="190"
-                      x2="580"
-                      y2="82"
+                      x2="600"
+                      y2="78"
                       stroke={
                         activeProject === 1
                           ? "#df3328"
-                          : "rgba(223,51,40,0.28)"
+                          : "rgba(223,51,40,0.35)"
                       }
-                      strokeWidth={activeProject === 1 ? "1.8" : "1.1"}
+                      strokeWidth={activeProject === 1 ? "1.8" : "1.2"}
                       strokeDasharray="6 6"
                       className="animate-dash-flow"
                     />
@@ -1014,14 +1015,14 @@ export function PortfolioPage() {
                     <line
                       x1="400"
                       y1="190"
-                      x2="220"
-                      y2="298"
+                      x2="200"
+                      y2="302"
                       stroke={
                         activeProject === 2
                           ? "#df3328"
-                          : "rgba(223,51,40,0.28)"
+                          : "rgba(223,51,40,0.35)"
                       }
-                      strokeWidth={activeProject === 2 ? "1.8" : "1.1"}
+                      strokeWidth={activeProject === 2 ? "1.8" : "1.2"}
                       strokeDasharray="6 6"
                       className="animate-dash-flow"
                     />
@@ -1029,23 +1030,23 @@ export function PortfolioPage() {
                     <line
                       x1="400"
                       y1="190"
-                      x2="580"
-                      y2="298"
-                      stroke="rgba(255,255,255,0.18)"
-                      strokeWidth="1.1"
+                      x2="600"
+                      y2="302"
+                      stroke="rgba(223,51,40,0.28)"
+                      strokeWidth="1.2"
                       strokeDasharray="6 6"
                       className="animate-dash-flow"
                     />
                   </svg>
 
-                  {/* Central Animated Orb + Large Transparent Orbiting Rings */}
-                  <div className="pointer-events-none hidden lg:absolute lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2 lg:items-center lg:justify-center">
+                  {/* Central Animated Orb + 2 Orbiting Red Dots (Mobile & Desktop) */}
+                  <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 flex -translate-x-1/2 -translate-y-1/2 scale-[0.52] items-center justify-center sm:scale-75 lg:scale-100">
                     <div className="relative flex h-72 w-72 items-center justify-center">
-                      <div className="animate-orbit absolute inset-0 rounded-full border border-dashed border-[#df3328]/25">
-                        <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#df3328] shadow-[0_0_10px_#df3328]" />
+                      <div className="animate-orbit absolute inset-0 rounded-full border border-dashed border-[#df3328]/30">
+                        <span className="absolute -top-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#df3328] shadow-[0_0_12px_#df3328]" />
                       </div>
-                      <div className="animate-orbit-reverse absolute inset-8 rounded-full border border-[#df3328]/20">
-                        <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#df3328] shadow-[0_0_10px_#df3328]" />
+                      <div className="animate-orbit-reverse absolute inset-8 rounded-full border border-[#df3328]/25">
+                        <span className="absolute -bottom-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#df3328] shadow-[0_0_12px_#df3328]" />
                       </div>
                       <div className="absolute inset-16 rounded-full border border-white/10" />
                       <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#df3328]/40 bg-[#0e1015]/90 backdrop-blur-sm shadow-[0_0_50px_rgba(223,51,40,0.3)]">
@@ -1063,22 +1064,18 @@ export function PortfolioPage() {
                   <button
                     type="button"
                     onClick={() => setActiveProject(0)}
-                    className={`relative z-10 rounded-2xl border p-5 text-left transition ${
+                    className={`relative z-10 rounded-2xl border p-3.5 text-left transition sm:p-5 ${
                       activeProject === 0
                         ? "border-[#df3328] bg-[#df3328]/10 shadow-[0_0_30px_rgba(223,51,40,0.18)]"
                         : "border-white/10 bg-[#0b0d12]/90 hover:border-[#df3328]/50"
                     }`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
+                    <span className="absolute -bottom-1.5 -right-1.5 h-2.5 w-2.5 rounded-full bg-[#df3328] shadow-[0_0_10px_#df3328]" />
+                    <div className="flex items-center justify-between font-mono text-[9px] text-zinc-400 sm:text-[10px]">
                       <span>GRADUATION</span>
-                      <span className="flex items-center gap-1.5 text-[#df3328]">
-                        {activeProject === 0 && (
-                          <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#df3328]" />
-                        )}
-                        01
-                      </span>
+                      <span className="text-[#df3328]">01</span>
                     </div>
-                    <div className="mt-2 font-display text-xl font-bold text-white">
+                    <div className="mt-1.5 font-display text-sm font-bold text-white sm:mt-2 sm:text-xl">
                       SMART SPOT
                     </div>
                   </button>
@@ -1087,22 +1084,18 @@ export function PortfolioPage() {
                   <button
                     type="button"
                     onClick={() => setActiveProject(1)}
-                    className={`relative z-10 rounded-2xl border p-5 text-left transition ${
+                    className={`relative z-10 rounded-2xl border p-3.5 text-left transition sm:p-5 ${
                       activeProject === 1
                         ? "border-[#df3328] bg-[#df3328]/10 shadow-[0_0_30px_rgba(223,51,40,0.18)]"
                         : "border-white/10 bg-[#0b0d12]/90 hover:border-[#df3328]/50"
                     }`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
+                    <span className="absolute -bottom-1.5 -left-1.5 h-2.5 w-2.5 rounded-full bg-[#df3328] shadow-[0_0_10px_#df3328]" />
+                    <div className="flex items-center justify-between font-mono text-[9px] text-zinc-400 sm:text-[10px]">
                       <span>ACADEMY</span>
-                      <span className="flex items-center gap-1.5 text-[#df3328]">
-                        {activeProject === 1 && (
-                          <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#df3328]" />
-                        )}
-                        02
-                      </span>
+                      <span className="text-[#df3328]">02</span>
                     </div>
-                    <div className="mt-2 font-display text-xl font-bold text-white">
+                    <div className="mt-1.5 font-display text-sm font-bold text-white sm:mt-2 sm:text-xl">
                       EDUVERA
                     </div>
                   </button>
@@ -1111,33 +1104,30 @@ export function PortfolioPage() {
                   <button
                     type="button"
                     onClick={() => setActiveProject(2)}
-                    className={`relative z-10 rounded-2xl border p-5 text-left transition ${
+                    className={`relative z-10 rounded-2xl border p-3.5 text-left transition sm:p-5 ${
                       activeProject === 2
                         ? "border-[#df3328] bg-[#df3328]/10 shadow-[0_0_30px_rgba(223,51,40,0.18)]"
                         : "border-white/10 bg-[#0b0d12]/90 hover:border-[#df3328]/50"
                     }`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
+                    <span className="absolute -right-1.5 -top-1.5 h-2.5 w-2.5 rounded-full bg-[#df3328] shadow-[0_0_10px_#df3328]" />
+                    <div className="flex items-center justify-between font-mono text-[9px] text-zinc-400 sm:text-[10px]">
                       <span>WEB APP</span>
-                      <span className="flex items-center gap-1.5 text-[#df3328]">
-                        {activeProject === 2 && (
-                          <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#df3328]" />
-                        )}
-                        03
-                      </span>
+                      <span className="text-[#df3328]">03</span>
                     </div>
-                    <div className="mt-2 font-display text-xl font-bold text-white">
+                    <div className="mt-1.5 font-display text-sm font-bold text-white sm:mt-2 sm:text-xl">
                       STUDENTHUB
                     </div>
                   </button>
 
                   {/* Node 04: Core Stack */}
-                  <div className="relative z-10 rounded-2xl border border-white/10 bg-[#0b0d12]/90 p-5">
-                    <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
+                  <div className="relative z-10 rounded-2xl border border-white/10 bg-[#0b0d12]/90 p-3.5 sm:p-5">
+                    <span className="absolute -left-1.5 -top-1.5 h-2.5 w-2.5 rounded-full bg-[#df3328] shadow-[0_0_10px_#df3328]" />
+                    <div className="flex items-center justify-between font-mono text-[9px] text-zinc-500 sm:text-[10px]">
                       <span>CORE STACK</span>
                       <span className="text-[#df3328]">SYS</span>
                     </div>
-                    <div className="mt-2 font-display text-xl font-bold text-white">
+                    <div className="mt-1.5 font-display text-sm font-bold text-white sm:mt-2 sm:text-xl">
                       .NET &amp; PYTHON
                     </div>
                   </div>
