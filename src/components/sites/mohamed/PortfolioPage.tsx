@@ -14,13 +14,33 @@ import {
   Sun,
   Moon,
   Languages,
+  Maximize2,
+  X,
 } from "lucide-react";
 import { SignalRainCanvas } from "./SignalRainCanvas";
 import { LiveClock } from "./LiveClock";
 import { AnimatedCounter } from "./AnimatedCounter";
+import { CapabilityVisual } from "./CapabilityVisuals";
+import { ScrollReveal } from "./ScrollReveal";
 
 type Lang = "en" | "ar";
 type Theme = "light" | "dark";
+type NavSection = "home" | "about" | "work" | "journey" | "contact";
+
+const PROJECT_MEDIA = [
+  {
+    src: "/portfolio-/images/projects/smart-spot.jpg",
+    url: "smartspot.app / student-marketplace",
+  },
+  {
+    src: "/portfolio-/images/projects/eduvera.png",
+    url: "eduvera.io / unified-academy-portal",
+  },
+  {
+    src: "/portfolio-/images/projects/studenthub.jpg",
+    url: "studenthub.guide / interactive-portal",
+  },
+] as const;
 
 const CONTENT = {
   en: {
@@ -82,6 +102,7 @@ const CONTENT = {
       "Full-stack platforms, academy management systems, and interactive web applications built with .NET, React, Angular, and Python.",
     problemLabel: "The Problem",
     solutionLabel: "The Solution",
+    zoomHint: "Click to expand preview",
     projects: [
       {
         num: "01",
@@ -268,6 +289,7 @@ const CONTENT = {
       "منصات متكاملة، أنظمة إدارة أكاديميات، وتطبيقات ويب تفاعلية مبنية بـ .NET و React و Angular و Python.",
     problemLabel: "المشكلة",
     solutionLabel: "الحل",
+    zoomHint: "اضغط لتكبير المعاينة",
     projects: [
       {
         num: "01",
@@ -403,6 +425,9 @@ export function PortfolioPage() {
   const [lang, setLang] = useState<Lang>("en");
   const [theme, setTheme] = useState<Theme>("dark");
   const [activeProject, setActiveProject] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<NavSection>("home");
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [portraitTilt, setPortraitTilt] = useState({ x: 0, y: 0 });
   const [formState, setFormState] = useState({
     name: "",
@@ -422,6 +447,51 @@ export function PortfolioPage() {
     document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
     document.documentElement.setAttribute("lang", lang);
   }, [lang]);
+
+  // Scroll progress bar & active section tracking
+  useEffect(() => {
+    const updateScroll = () => {
+      const total =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const pct = total > 0 ? Math.min(100, (window.scrollY / total) * 100) : 0;
+      setScrollProgress(pct);
+    };
+
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids: NavSection[] = ["home", "about", "work", "journey", "contact"];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id as NavSection;
+            setActiveSection(id);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: 0 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxOpen]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -460,6 +530,9 @@ export function PortfolioPage() {
     }
   };
 
+  const currentMedia = PROJECT_MEDIA[activeProject] ?? PROJECT_MEDIA[0];
+  const currentProject = t.projects[activeProject] ?? t.projects[0];
+
   return (
     <div
       id="top"
@@ -467,7 +540,18 @@ export function PortfolioPage() {
         lang === "ar" ? "font-[var(--font-arabic)]" : ""
       }`}
     >
-      {/* 1. TOP BAR (matches saifaburaia.site: 92px desktop / 70px mobile, transparent with subtle bottom border) */}
+      {/* Top Scroll Progress Indicator */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent"
+      >
+        <div
+          style={{ width: `${scrollProgress}%` }}
+          className="h-full bg-gradient-to-r from-[#df3328] via-[#ff594f] to-[#df3328] shadow-[0_0_10px_#df3328] transition-[width] duration-100 ease-out"
+        />
+      </div>
+
+      {/* 1. TOP BAR */}
       <header className="sticky top-0 z-40 border-b border-[var(--line-soft)] bg-[var(--bg)]/85 backdrop-blur-md">
         <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between px-4 sm:px-8 lg:h-[92px]">
           <a href="#top" className="group flex items-center gap-3">
@@ -505,7 +589,7 @@ export function PortfolioPage() {
 
           <div className="hidden items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[var(--muted)] lg:flex">
             <span>CAIRO, EGYPT</span>
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
             <span>OPEN TO COLLABORATIONS</span>
           </div>
 
@@ -544,19 +628,25 @@ export function PortfolioPage() {
       </header>
 
       <main>
-        {/* 2. HERO SECTION (Giant 2-line name behind centered arch portrait) */}
+        {/* 2. HERO SECTION (Blueprint Grid + Ambient Glow + Giant 2-line Name) */}
         <section
           id="home"
-          className="relative overflow-hidden pt-6 pb-28 lg:pt-10 lg:pb-24"
+          className="bg-blueprint-grid relative overflow-hidden pt-6 pb-28 lg:pt-10 lg:pb-24"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            {/* Top-left & Top-right plain uppercase micro-text */}
+          {/* Ambient Crimson Radial Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#df3328]/10 blur-[110px]"
+          />
+
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
             <div className="mb-6 flex items-center justify-between font-mono text-[11px] tracking-[0.18em] text-[var(--muted)]">
               <span>{t.roles[0]}</span>
-              <span className="hidden sm:inline">{t.roles[1]} · {t.roles[2]}</span>
+              <span className="hidden sm:inline">
+                {t.roles[1]} · {t.roles[2]}
+              </span>
             </div>
 
-            {/* Giant 2-line display name behind centered arch portrait */}
             <div className="relative flex min-h-[420px] flex-col justify-between py-4 sm:min-h-[520px] lg:min-h-[600px]">
               <h1 className="pointer-events-none select-none font-display text-[15vw] font-bold leading-[0.86] tracking-tighter text-[var(--ink)] sm:text-[13vw] lg:text-[148px]">
                 <span className="block">{t.firstName}</span>
@@ -585,7 +675,7 @@ export function PortfolioPage() {
                   style={{
                     transform: `translate3d(${portraitTilt.x}px, ${portraitTilt.y}px, 0)`,
                   }}
-                  className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-2xl border border-[var(--line)] bg-[var(--paper)] shadow-2xl transition-transform duration-150 ease-out"
+                  className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-2xl border border-[var(--line)] bg-[var(--paper)] shadow-[0_24px_70px_rgba(0,0,0,0.45)] transition-transform duration-150 ease-out"
                 >
                   <Image
                     src="/portfolio-/images/portrait.jpg"
@@ -620,7 +710,7 @@ export function PortfolioPage() {
                 <div className="flex flex-wrap items-center gap-4">
                   <a
                     href="#work"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#df3328] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-white transition hover:bg-[#981d18]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#df3328] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-white shadow-[0_0_24px_rgba(223,51,40,0.3)] transition hover:bg-[#981d18]"
                   >
                     {t.exploreWork} <span className="animate-bounce">↓</span>
                   </a>
@@ -645,69 +735,83 @@ export function PortfolioPage() {
           </div>
         </section>
 
-        {/* 3. ABOUT SECTION (Full-bleed dark #0a0a0b) */}
+        {/* 3. ABOUT SECTION */}
         <section
           id="about"
-          className="bg-[var(--dark-section)] py-28 text-white lg:py-36"
+          className="relative overflow-hidden bg-[var(--dark-section)] py-28 text-white lg:py-36"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-3">
-                <div className="font-mono text-xs tracking-[0.2em] text-zinc-400">
-                  {t.aboutLabel}
-                </div>
-                <div className="mt-6 font-mono text-[10px] tracking-[0.2em] text-[#df3328]">
-                  {t.profileLabel}
-                </div>
-                <p className="mt-2 text-sm text-zinc-400">
-                  CS Junior. .NET &amp; Python Builder. STEM Instructor.
-                </p>
-              </div>
+          {/* Subtle Watermark Rings */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-28 -top-28 h-96 w-96 rounded-full border border-white/[0.04]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full border border-white/[0.04]"
+          />
 
-              <div className="lg:col-span-9">
-                <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                  {t.aboutTitle}
-                </h2>
-              </div>
-            </div>
-
-            <div className="mt-14 grid grid-cols-1 gap-10 border-t border-white/10 pt-10 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-5">
-                <p className="text-sm leading-relaxed text-zinc-400 sm:text-base">
-                  {t.aboutBio}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-3 gap-6 lg:col-span-7">
-                {t.stats.map((st) => (
-                  <div
-                    key={st.label}
-                    className="border-l border-white/10 pl-5"
-                  >
-                    <div className="font-display text-4xl font-bold text-white sm:text-5xl">
-                      <AnimatedCounter target={st.value} suffix={st.suffix} />
-                    </div>
-                    <div className="mt-2 font-mono text-[10px] tracking-[0.15em] text-zinc-500">
-                      {st.label}
-                    </div>
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
+            <ScrollReveal>
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div className="lg:col-span-3">
+                  <div className="font-mono text-xs tracking-[0.2em] text-zinc-400">
+                    {t.aboutLabel}
                   </div>
-                ))}
+                  <div className="mt-6 font-mono text-[10px] tracking-[0.2em] text-[#df3328]">
+                    {t.profileLabel}
+                  </div>
+                  <p className="mt-2 text-sm text-zinc-400">
+                    CS Junior. .NET &amp; Python Builder. STEM Instructor.
+                  </p>
+                </div>
+
+                <div className="lg:col-span-9">
+                  <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                    {t.aboutTitle}
+                  </h2>
+                </div>
               </div>
-            </div>
+
+              <div className="mt-14 grid grid-cols-1 gap-10 border-t border-white/10 pt-10 lg:grid-cols-12 lg:items-end">
+                <div className="lg:col-span-5">
+                  <p className="text-sm leading-relaxed text-zinc-400 sm:text-base">
+                    {t.aboutBio}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-3 gap-6 lg:col-span-7">
+                  {t.stats.map((st) => (
+                    <div
+                      key={st.label}
+                      className="border-l border-white/10 pl-5"
+                    >
+                      <div className="font-display text-4xl font-bold text-white sm:text-5xl">
+                        <AnimatedCounter target={st.value} suffix={st.suffix} />
+                      </div>
+                      <div className="mt-2 font-mono text-[10px] tracking-[0.15em] text-zinc-500">
+                        {st.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
           </div>
         </section>
 
-        {/* 4. CAPABILITIES SECTION (Light Stone #d9d9d2 + Paper cards #f5f4ef) */}
+        {/* 4. CAPABILITIES SECTION (Bento Cards with Engineering Graphics) */}
         <section id="capabilities" className="py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="mb-10 flex items-center justify-between font-mono text-xs tracking-[0.2em] text-[#df3328]">
-              <span>{t.expLabel}</span>
-              <span className="text-[var(--muted)]">{t.capLabel}</span>
-            </div>
+            <ScrollReveal>
+              <div className="mb-10 flex items-center justify-between font-mono text-xs tracking-[0.2em] text-[#df3328]">
+                <span>{t.expLabel}</span>
+                <span className="text-[var(--muted)]">{t.capLabel}</span>
+              </div>
 
-            <h2 className="font-display text-3xl font-bold sm:text-5xl">
-              {t.capTitle}
-            </h2>
+              <h2 className="font-display text-3xl font-bold sm:text-5xl">
+                {t.capTitle}
+              </h2>
+            </ScrollReveal>
 
             <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
               {t.capabilities.map((cap, idx) => {
@@ -715,60 +819,64 @@ export function PortfolioPage() {
                 const isDark = idx === 0;
                 const isRed = idx === 1;
                 return (
-                  <div
-                    key={cap.id}
-                    className={`group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] border p-8 transition ${
-                      isDark
-                        ? "border-white/10 bg-[#0a0a0b] text-white"
-                        : isRed
-                        ? "border-[#df3328] bg-[#df3328] text-white"
-                        : "border-[var(--line)] bg-[var(--paper)] hover:border-[#df3328]"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`font-mono text-xs font-semibold ${
-                          isRed ? "text-white/80" : "text-[#df3328]"
-                        }`}
-                      >
-                        {cap.id}
-                      </span>
-                      <div
-                        className={`relative flex h-12 w-12 items-center justify-center rounded-2xl border ${
-                          isRed
-                            ? "border-white/30 bg-white/15"
-                            : "border-[#df3328]/30 bg-[#df3328]/10"
-                        }`}
-                      >
+                  <ScrollReveal key={cap.id} delayMs={idx * 80}>
+                    <div
+                      className={`group relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-[24px] border p-8 transition duration-300 hover:-translate-y-1 ${
+                        isDark
+                          ? "border-white/10 bg-[#0a0a0b] text-white hover:border-[#df3328]/50"
+                          : isRed
+                          ? "border-[#df3328] bg-[#df3328] text-white shadow-[0_20px_60px_rgba(223,51,40,0.22)]"
+                          : "border-[var(--line)] bg-[var(--paper)] hover:border-[#df3328]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span
+                          className={`font-mono text-xs font-semibold ${
+                            isRed ? "text-white/80" : "text-[#df3328]"
+                          }`}
+                        >
+                          {cap.id}
+                        </span>
                         <div
-                          className={`animate-breathe absolute inset-0 rounded-2xl border ${
-                            isRed ? "border-white/40" : "border-[#df3328]/30"
+                          className={`relative flex h-12 w-12 items-center justify-center rounded-2xl border ${
+                            isRed
+                              ? "border-white/30 bg-white/15"
+                              : "border-[#df3328]/30 bg-[#df3328]/10"
                           }`}
-                        />
-                        <Icon
-                          className={`h-6 w-6 ${
-                            isRed ? "text-white" : "text-[#df3328]"
+                        >
+                          <div
+                            className={`animate-breathe absolute inset-0 rounded-2xl border ${
+                              isRed ? "border-white/40" : "border-[#df3328]/30"
+                            }`}
+                          />
+                          <Icon
+                            className={`h-6 w-6 ${
+                              isRed ? "text-white" : "text-[#df3328]"
+                            }`}
+                          />
+                        </div>
+                      </div>
+
+                      <CapabilityVisual index={idx} />
+
+                      <div>
+                        <h3 className="font-display text-2xl font-bold">
+                          {cap.title}
+                        </h3>
+                        <p
+                          className={`mt-3 text-sm leading-relaxed ${
+                            isDark
+                              ? "text-zinc-400"
+                              : isRed
+                              ? "text-white/85"
+                              : "text-[var(--muted)]"
                           }`}
-                        />
+                        >
+                          {cap.desc}
+                        </p>
                       </div>
                     </div>
-                    <div className="mt-10">
-                      <h3 className="font-display text-2xl font-bold">
-                        {cap.title}
-                      </h3>
-                      <p
-                        className={`mt-3 text-sm leading-relaxed ${
-                          isDark
-                            ? "text-zinc-400"
-                            : isRed
-                            ? "text-white/85"
-                            : "text-[var(--muted)]"
-                        }`}
-                      >
-                        {cap.desc}
-                      </p>
-                    </div>
-                  </div>
+                  </ScrollReveal>
                 );
               })}
             </div>
@@ -798,40 +906,47 @@ export function PortfolioPage() {
           </div>
         </section>
 
-        {/* 6. SELECTED WORK SECTION (Full-bleed dark #09090a) */}
+        {/* 6. SELECTED WORK SECTION */}
         <section
           id="work"
           className="bg-[var(--dark-work)] py-24 text-white lg:py-32"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="mb-10 flex items-center justify-between font-mono text-xs tracking-[0.2em] text-[#df3328]">
-              <span>{t.workLabel}</span>
-              <span className="text-zinc-500">PORTFOLIO 2026</span>
-            </div>
+            <ScrollReveal>
+              <div className="mb-10 flex items-center justify-between font-mono text-xs tracking-[0.2em] text-[#df3328]">
+                <span>{t.workLabel}</span>
+                <span className="text-zinc-500">PORTFOLIO 2026</span>
+              </div>
 
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <h2 className="font-display text-3xl font-bold text-white sm:text-5xl">
-                {t.workTitle}
-              </h2>
-              <p className="max-w-md text-sm text-zinc-400">{t.workSub}</p>
-            </div>
+              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+                <h2 className="font-display text-3xl font-bold text-white sm:text-5xl">
+                  {t.workTitle}
+                </h2>
+                <p className="max-w-md text-sm text-zinc-400">{t.workSub}</p>
+              </div>
 
-            <div className="my-16 text-center">
-              <span className="font-mono text-[11px] tracking-[0.2em] text-[#df3328]">
-                — SYSTEMS BUILT AROUND REAL NEEDS
-              </span>
-              <p className="mx-auto mt-4 max-w-2xl font-display text-3xl font-bold leading-tight text-white sm:text-5xl">
-                From insight to implementation.{" "}
-                <span className="text-zinc-500">Built for the real world.</span>
-              </p>
-            </div>
+              <div className="my-16 text-center">
+                <span className="font-mono text-[11px] tracking-[0.2em] text-[#df3328]">
+                  — SYSTEMS BUILT AROUND REAL NEEDS
+                </span>
+                <p className="mx-auto mt-4 max-w-2xl font-display text-3xl font-bold leading-tight text-white sm:text-5xl">
+                  From insight to implementation.{" "}
+                  <span className="text-zinc-500">
+                    Built for the real world.
+                  </span>
+                </p>
+              </div>
+            </ScrollReveal>
 
-            {/* Interactive Tablet System Map */}
-            <div className="mb-14 overflow-hidden rounded-[28px] border border-white/15 bg-[#060709] p-5 shadow-2xl sm:p-8">
+            {/* Interactive Tablet System Map with Animated SVG Data Lines */}
+            <div className="bg-tablet-grid mb-14 overflow-hidden rounded-[28px] border border-white/15 bg-[#060709] p-5 shadow-[0_30px_90px_rgba(0,0,0,0.65)] sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4 font-mono text-[11px] text-zinc-400">
-                <span>MOHAMED / SYSTEMS PORTFOLIO</span>
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="inline-block h-2 w-2 rounded-full bg-[#df3328]" />
+                  <span>MOHAMED / SYSTEMS PORTFOLIO</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
                   <span>SELECTED WORK / 2026</span>
                 </div>
                 <span className="hidden sm:inline">PORTFOLIO 2026</span>
@@ -847,7 +962,7 @@ export function PortfolioPage() {
                       onClick={() => setActiveProject(idx)}
                       className={`flex h-9 w-9 items-center justify-center rounded-full border font-mono text-xs transition ${
                         idx === activeProject
-                          ? "border-[#df3328] bg-[#df3328]/20 text-white"
+                          ? "border-[#df3328] bg-[#df3328]/25 text-white shadow-[0_0_14px_rgba(223,51,40,0.45)]"
                           : "border-white/10 text-zinc-500 hover:border-white/30"
                       }`}
                     >
@@ -856,71 +971,168 @@ export function PortfolioPage() {
                   ))}
                 </div>
 
-                {/* Center Hub + 4 Corner Nodes */}
-                <div className="relative grid grid-cols-1 gap-6 py-8 sm:grid-cols-2 lg:gap-x-48 lg:gap-y-24">
+                {/* Center Hub + SVG Connection Lines + 4 Corner Nodes */}
+                <div className="relative grid grid-cols-1 gap-6 py-8 sm:grid-cols-2 lg:gap-x-52 lg:gap-y-24">
+                  {/* SVG Dashed Connector Lines (Desktop) */}
+                  <svg
+                    viewBox="0 0 800 380"
+                    fill="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+                  >
+                    {/* Top-Left: Smart Spot */}
+                    <line
+                      x1="400"
+                      y1="190"
+                      x2="220"
+                      y2="82"
+                      stroke={
+                        activeProject === 0
+                          ? "#df3328"
+                          : "rgba(223,51,40,0.28)"
+                      }
+                      strokeWidth={activeProject === 0 ? "1.8" : "1.1"}
+                      strokeDasharray="6 6"
+                      className="animate-dash-flow"
+                    />
+                    {/* Top-Right: Eduvera */}
+                    <line
+                      x1="400"
+                      y1="190"
+                      x2="580"
+                      y2="82"
+                      stroke={
+                        activeProject === 1
+                          ? "#df3328"
+                          : "rgba(223,51,40,0.28)"
+                      }
+                      strokeWidth={activeProject === 1 ? "1.8" : "1.1"}
+                      strokeDasharray="6 6"
+                      className="animate-dash-flow"
+                    />
+                    {/* Bottom-Left: StudentHub */}
+                    <line
+                      x1="400"
+                      y1="190"
+                      x2="220"
+                      y2="298"
+                      stroke={
+                        activeProject === 2
+                          ? "#df3328"
+                          : "rgba(223,51,40,0.28)"
+                      }
+                      strokeWidth={activeProject === 2 ? "1.8" : "1.1"}
+                      strokeDasharray="6 6"
+                      className="animate-dash-flow"
+                    />
+                    {/* Bottom-Right: Core Stack */}
+                    <line
+                      x1="400"
+                      y1="190"
+                      x2="580"
+                      y2="298"
+                      stroke="rgba(255,255,255,0.18)"
+                      strokeWidth="1.1"
+                      strokeDasharray="6 6"
+                      className="animate-dash-flow"
+                    />
+                  </svg>
+
                   {/* Central Animated Orb + Large Transparent Orbiting Rings */}
-                  <div className="pointer-events-none hidden lg:flex lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:items-center lg:justify-center">
+                  <div className="pointer-events-none hidden lg:absolute lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2 lg:items-center lg:justify-center">
                     <div className="relative flex h-72 w-72 items-center justify-center">
-                      <div className="animate-orbit absolute inset-0 rounded-full border border-dashed border-[#df3328]/20">
-                        <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#df3328]/80 shadow-[0_0_8px_#df3328]" />
+                      <div className="animate-orbit absolute inset-0 rounded-full border border-dashed border-[#df3328]/25">
+                        <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#df3328] shadow-[0_0_10px_#df3328]" />
                       </div>
-                      <div className="animate-orbit-reverse absolute inset-8 rounded-full border border-[#df3328]/15">
-                        <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#df3328]/80 shadow-[0_0_8px_#df3328]" />
+                      <div className="animate-orbit-reverse absolute inset-8 rounded-full border border-[#df3328]/20">
+                        <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#df3328] shadow-[0_0_10px_#df3328]" />
                       </div>
                       <div className="absolute inset-16 rounded-full border border-white/10" />
-                      <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full border border-white/15 bg-[#0e1015]/80 backdrop-blur-sm shadow-[0_0_50px_rgba(223,51,40,0.2)]">
+                      <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#df3328]/40 bg-[#0e1015]/90 backdrop-blur-sm shadow-[0_0_50px_rgba(223,51,40,0.3)]">
                         <span className="font-mono text-xs font-bold tracking-widest text-white">
                           MAS
                         </span>
-                        <span className="mt-1 font-mono text-[9px] tracking-[0.2em] text-zinc-500">
+                        <span className="mt-1 font-mono text-[9px] tracking-[0.2em] text-zinc-400">
                           SYSTEMS
                         </span>
                       </div>
                     </div>
                   </div>
+
+                  {/* Node 01: Smart Spot */}
                   <button
                     type="button"
                     onClick={() => setActiveProject(0)}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-left transition hover:border-[#df3328]/60"
+                    className={`relative z-10 rounded-2xl border p-5 text-left transition ${
+                      activeProject === 0
+                        ? "border-[#df3328] bg-[#df3328]/10 shadow-[0_0_30px_rgba(223,51,40,0.18)]"
+                        : "border-white/10 bg-[#0b0d12]/90 hover:border-[#df3328]/50"
+                    }`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
+                    <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
                       <span>GRADUATION</span>
-                      <span className="text-[#df3328]">01</span>
+                      <span className="flex items-center gap-1.5 text-[#df3328]">
+                        {activeProject === 0 && (
+                          <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#df3328]" />
+                        )}
+                        01
+                      </span>
                     </div>
                     <div className="mt-2 font-display text-xl font-bold text-white">
                       SMART SPOT
                     </div>
                   </button>
 
+                  {/* Node 02: Eduvera */}
                   <button
                     type="button"
                     onClick={() => setActiveProject(1)}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-left transition hover:border-[#df3328]/60"
+                    className={`relative z-10 rounded-2xl border p-5 text-left transition ${
+                      activeProject === 1
+                        ? "border-[#df3328] bg-[#df3328]/10 shadow-[0_0_30px_rgba(223,51,40,0.18)]"
+                        : "border-white/10 bg-[#0b0d12]/90 hover:border-[#df3328]/50"
+                    }`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
+                    <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
                       <span>ACADEMY</span>
-                      <span className="text-[#df3328]">02</span>
+                      <span className="flex items-center gap-1.5 text-[#df3328]">
+                        {activeProject === 1 && (
+                          <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#df3328]" />
+                        )}
+                        02
+                      </span>
                     </div>
                     <div className="mt-2 font-display text-xl font-bold text-white">
                       EDUVERA
                     </div>
                   </button>
 
+                  {/* Node 03: StudentHub */}
                   <button
                     type="button"
                     onClick={() => setActiveProject(2)}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-left transition hover:border-[#df3328]/60"
+                    className={`relative z-10 rounded-2xl border p-5 text-left transition ${
+                      activeProject === 2
+                        ? "border-[#df3328] bg-[#df3328]/10 shadow-[0_0_30px_rgba(223,51,40,0.18)]"
+                        : "border-white/10 bg-[#0b0d12]/90 hover:border-[#df3328]/50"
+                    }`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
+                    <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
                       <span>WEB APP</span>
-                      <span className="text-[#df3328]">03</span>
+                      <span className="flex items-center gap-1.5 text-[#df3328]">
+                        {activeProject === 2 && (
+                          <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#df3328]" />
+                        )}
+                        03
+                      </span>
                     </div>
                     <div className="mt-2 font-display text-xl font-bold text-white">
                       STUDENTHUB
                     </div>
                   </button>
 
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                  {/* Node 04: Core Stack */}
+                  <div className="relative z-10 rounded-2xl border border-white/10 bg-[#0b0d12]/90 p-5">
                     <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
                       <span>CORE STACK</span>
                       <span className="text-[#df3328]">SYS</span>
@@ -931,15 +1143,35 @@ export function PortfolioPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Bottom Telemetry Strip */}
+              <div className="mt-6 grid grid-cols-1 gap-3 border-t border-white/10 pt-4 font-mono text-[10px] text-zinc-500 sm:grid-cols-3">
+                <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-4 py-2.5">
+                  <span>ARCHITECTURE</span>
+                  <span className="font-semibold text-zinc-200">ONION / API</span>
+                </div>
+                <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-4 py-2.5">
+                  <span>REAL-TIME &amp; DATA</span>
+                  <span className="font-semibold text-zinc-200">
+                    SIGNALR · MSSQL
+                  </span>
+                </div>
+                <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-4 py-2.5">
+                  <span>INTELLIGENCE</span>
+                  <span className="font-semibold text-[#df3328]">
+                    PYTHON TF-IDF
+                  </span>
+                </div>
+              </div>
             </div>
 
-            {/* Interactive Project Carousel (Flip through projects like pages) */}
+            {/* Interactive Project Carousel with Sleek Browser Window Frame & Lightbox */}
             <div className="mt-12">
               {(() => {
-                const project = t.projects[activeProject] ?? t.projects[0];
+                const project = currentProject;
                 const total = t.projects.length;
                 return (
-                  <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-7 sm:p-10">
+                  <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-6 sm:p-10">
                     <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
                       <div className="flex items-center gap-3 font-mono text-xs">
                         <span className="font-bold text-[#df3328]">
@@ -982,18 +1214,49 @@ export function PortfolioPage() {
                     </div>
 
                     <div className="mt-8">
-                      <div className="mx-auto mb-8 w-fit overflow-hidden rounded-2xl border border-white/10">
-                        <img
-                          src={
-                            activeProject === 0
-                              ? "/portfolio-/images/projects/smart-spot.jpg"
-                              : activeProject === 1
-                              ? "/portfolio-/images/projects/eduvera.png"
-                              : "/portfolio-/images/projects/studenthub.jpg"
-                          }
-                          alt={project.name}
-                          className="block max-h-[360px] w-auto object-contain"
-                        />
+                      {/* Browser Window Mockup Frame */}
+                      <div className="mx-auto mb-8 max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#0b0d12] shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
+                        {/* Browser Chrome Top Bar */}
+                        <div className="flex items-center justify-between border-b border-white/10 bg-[#12151c] px-4 py-2.5">
+                          <div className="flex items-center gap-1.5">
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                          </div>
+                          <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-black/40 px-4 py-1 font-mono text-[10px] text-zinc-400 sm:flex">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                            <span>{currentMedia.url}</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setLightboxOpen(true)}
+                            aria-label="Expand project screenshot"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[10px] text-zinc-300 transition hover:border-[#df3328] hover:text-white"
+                          >
+                            <Maximize2 className="h-3 w-3 text-[#df3328]" />
+                            <span className="hidden sm:inline">ZOOM</span>
+                          </button>
+                        </div>
+
+                        {/* Screenshot Viewport */}
+                        <button
+                          type="button"
+                          onClick={() => setLightboxOpen(true)}
+                          className="group relative block w-full cursor-zoom-in overflow-hidden bg-[#07090d]"
+                        >
+                          <img
+                            key={currentMedia.src}
+                            src={currentMedia.src}
+                            alt={project.name}
+                            className="mx-auto block max-h-[420px] w-full object-cover object-top transition duration-500 group-hover:scale-[1.015]"
+                          />
+                          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-end bg-gradient-to-t from-black/75 via-black/20 to-transparent p-3 opacity-0 transition group-hover:opacity-100">
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/70 px-3 py-1 font-mono text-[10px] text-white backdrop-blur-sm">
+                              <Maximize2 className="h-3 w-3 text-[#df3328]" />
+                              {t.zoomHint}
+                            </span>
+                          </div>
+                        </button>
                       </div>
 
                       <h3 className="font-display text-3xl font-bold text-white sm:text-5xl">
@@ -1115,7 +1378,6 @@ export function PortfolioPage() {
                         </div>
                       </div>
 
-                      {/* Right Animated SVG Hub */}
                       <div className="flex items-center justify-center lg:col-span-5">
                         <div className="relative flex h-48 w-48 items-center justify-center">
                           <div
@@ -1147,39 +1409,40 @@ export function PortfolioPage() {
           className="border-t border-[var(--line)] py-20 lg:py-28"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="mb-10 flex items-center justify-between font-mono text-xs tracking-[0.2em] text-[#df3328]">
-              <span>{t.journeyLabel}</span>
-              <span className="text-[var(--muted)]">{t.journeySub}</span>
-            </div>
+            <ScrollReveal>
+              <div className="mb-10 flex items-center justify-between font-mono text-xs tracking-[0.2em] text-[#df3328]">
+                <span>{t.journeyLabel}</span>
+                <span className="text-[var(--muted)]">{t.journeySub}</span>
+              </div>
 
-            <h2 className="font-display text-3xl font-bold sm:text-5xl">
-              {t.journeyTitle}
-            </h2>
+              <h2 className="font-display text-3xl font-bold sm:text-5xl">
+                {t.journeyTitle}
+              </h2>
+            </ScrollReveal>
 
             <div className="mt-12 divide-y divide-[var(--line)] border-y border-[var(--line)]">
-              {t.journey.map((entry) => (
-                <div
-                  key={entry.role}
-                  className="grid grid-cols-1 gap-4 py-8 md:grid-cols-[120px_1fr_auto] md:items-center"
-                >
-                  <span className="font-mono text-sm font-bold tracking-wider text-[#df3328]">
-                    {entry.tag}
-                  </span>
-                  <div>
-                    <p className="font-mono text-[11px] tracking-wider text-[var(--muted)]">
-                      {entry.org}
-                    </p>
-                    <h3 className="mt-1 font-display text-2xl font-bold">
-                      {entry.role}
-                    </h3>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-                      {entry.detail}
-                    </p>
+              {t.journey.map((entry, idx) => (
+                <ScrollReveal key={entry.role} delayMs={idx * 60}>
+                  <div className="grid grid-cols-1 gap-4 py-8 transition-colors hover:bg-[var(--paper)]/40 md:grid-cols-[120px_1fr_auto] md:items-center md:px-4">
+                    <span className="font-mono text-sm font-bold tracking-wider text-[#df3328]">
+                      {entry.tag}
+                    </span>
+                    <div>
+                      <p className="font-mono text-[11px] tracking-wider text-[var(--muted)]">
+                        {entry.org}
+                      </p>
+                      <h3 className="mt-1 font-display text-2xl font-bold">
+                        {entry.role}
+                      </h3>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+                        {entry.detail}
+                      </p>
+                    </div>
+                    <span className="inline-flex w-fit rounded-full border border-[var(--line)] bg-[var(--paper)] px-4 py-1.5 font-mono text-[11px] tracking-wider">
+                      {entry.tag}
+                    </span>
                   </div>
-                  <span className="inline-flex w-fit rounded-full border border-[var(--line)] bg-[var(--paper)] px-4 py-1.5 font-mono text-[11px] tracking-wider">
-                    {entry.tag}
-                  </span>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
 
@@ -1198,10 +1461,10 @@ export function PortfolioPage() {
                   return (
                     <div
                       key={m.num}
-                      className={`flex min-h-[180px] flex-col justify-between rounded-2xl border p-7 ${
+                      className={`flex min-h-[180px] flex-col justify-between rounded-2xl border p-7 transition duration-300 hover:-translate-y-1 ${
                         isLast
-                          ? "border-white/10 bg-[#0a0a0b] text-white"
-                          : "border-[var(--line)] bg-[var(--paper)]"
+                          ? "border-white/10 bg-[#0a0a0b] text-white hover:border-[#df3328]/50"
+                          : "border-[var(--line)] bg-[var(--paper)] hover:border-[#df3328]"
                       }`}
                     >
                       <div className="flex items-center justify-between font-mono text-xs">
@@ -1236,7 +1499,7 @@ export function PortfolioPage() {
           </div>
         </section>
 
-        {/* 9. CONTACT SECTION (Full-bleed dark #0a0a0b) */}
+        {/* 9. CONTACT SECTION */}
         <section
           id="contact"
           className="relative overflow-hidden bg-[#0a0a0b] py-24 text-white lg:py-32"
@@ -1461,54 +1724,98 @@ export function PortfolioPage() {
         </div>
       </footer>
 
-      {/* 11. FLOATING BOTTOM NAVIGATION (matches saifaburaia.site: rgba(8,8,9,0.94)) */}
+      {/* 11. FLOATING BOTTOM NAVIGATION WITH ACTIVE SECTION INDICATOR */}
       <nav
         aria-label="Quick navigation"
-        className="fixed bottom-3 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-[#080809]/95 px-3 py-2 text-white shadow-2xl backdrop-blur-md sm:bottom-5 sm:px-5"
+        className="fixed bottom-3 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-[#080809]/95 px-2.5 py-2 text-white shadow-2xl backdrop-blur-md sm:bottom-5 sm:px-4"
       >
-        <ul className="flex items-center gap-2 font-mono text-[11px] tracking-wider sm:gap-5">
-          <li>
-            <a
-              href="#home"
-              className="rounded-full px-2.5 py-1 text-zinc-300 transition hover:text-[#df3328]"
-            >
-              {t.nav.home}
-            </a>
-          </li>
-          <li>
-            <a
-              href="#about"
-              className="rounded-full px-2.5 py-1 text-zinc-300 transition hover:text-[#df3328]"
-            >
-              {t.nav.about}
-            </a>
-          </li>
-          <li>
-            <a
-              href="#work"
-              className="rounded-full px-2.5 py-1 text-zinc-300 transition hover:text-[#df3328]"
-            >
-              {t.nav.work}
-            </a>
-          </li>
-          <li>
-            <a
-              href="#journey"
-              className="rounded-full px-2.5 py-1 text-zinc-300 transition hover:text-[#df3328]"
-            >
-              {t.nav.journey}
-            </a>
-          </li>
+        <ul className="flex items-center gap-1 font-mono text-[11px] tracking-wider sm:gap-2">
+          {(
+            [
+              { id: "home", label: t.nav.home },
+              { id: "about", label: t.nav.about },
+              { id: "work", label: t.nav.work },
+              { id: "journey", label: t.nav.journey },
+            ] as const
+          ).map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 transition ${
+                    isActive
+                      ? "bg-white/10 font-semibold text-white"
+                      : "text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full transition ${
+                      isActive ? "bg-[#df3328] shadow-[0_0_6px_#df3328]" : "bg-white/25"
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            );
+          })}
           <li>
             <a
               href="#contact"
-              className="inline-flex items-center gap-1 rounded-full bg-[#df3328] px-3 py-1 font-semibold text-white transition hover:bg-[#981d18]"
+              className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1 font-semibold text-white transition ${
+                activeSection === "contact"
+                  ? "bg-[#df3328] ring-2 ring-[#df3328]/50"
+                  : "bg-[#df3328] hover:bg-[#981d18]"
+              }`}
             >
               {t.nav.contact} <ArrowUpRight className="h-3 w-3" />
             </a>
           </li>
         </ul>
       </nav>
+
+      {/* FULLSCREEN LIGHTBOX MODAL FOR PROJECT SCREENSHOTS */}
+      {lightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={currentProject.name}
+          onClick={() => setLightboxOpen(false)}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[92vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-white/15 bg-[#0b0d12] shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#12151c] px-5 py-3">
+              <div className="flex items-center gap-3 font-mono text-xs text-zinc-200">
+                <span className="font-bold text-[#df3328]">
+                  {currentProject.num}
+                </span>
+                <span>{currentProject.name}</span>
+                <span className="hidden text-zinc-500 sm:inline">
+                  — {currentMedia.url}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close preview"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-zinc-300 transition hover:border-[#df3328] hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="max-h-[82vh] overflow-auto bg-[#050608] p-2 sm:p-4">
+              <img
+                src={currentMedia.src}
+                alt={currentProject.name}
+                className="mx-auto block h-auto max-h-[76vh] w-auto rounded-lg object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
