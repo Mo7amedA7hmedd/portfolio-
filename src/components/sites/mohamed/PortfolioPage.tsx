@@ -209,6 +209,12 @@ const CONTENT = {
       },
       {
         num: "02",
+        title: "Microsoft Student Club",
+        period: "2025 – PRESENT",
+        desc: "Student Member — participating in technical sessions, Microsoft ecosystem workshops, and developer community events.",
+      },
+      {
+        num: "03",
         title: "Build with AI: Masr Edition",
         period: "2026",
         desc: "Workshop Participant — exploring emerging AI technologies and practical configurations.",
@@ -396,6 +402,12 @@ const CONTENT = {
       },
       {
         num: "02",
+        title: "Microsoft Student Club",
+        period: "2025 – الآن",
+        desc: "عضو في النادي الطلابي — المشاركة في الورش التقنية وفعاليات مجتمع مطوري مايكروسوفت.",
+      },
+      {
+        num: "03",
         title: "Build with AI: Masr Edition",
         period: "2026",
         desc: "مشارك في ورشة العمل — استكشاف تقنيات الذكاء الاصطناعي الحديثة.",
@@ -1449,7 +1461,7 @@ export function PortfolioPage() {
                   Credentials backed by applied work.
                 </p>
               </div>
-              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
                 {t.milestones.map((m, idx) => {
                   const isLast = idx === t.milestones.length - 1;
                   return (
