@@ -456,7 +456,7 @@ export function PortfolioPage() {
       const body = encodeURIComponent(
         `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`
       );
-      window.location.href = `mailto:mohamed.ahmed.sh004@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:mohammed.ahmed.sh004@gmail.com?subject=${subject}&body=${body}`;
     }
   };
 
@@ -1375,11 +1375,11 @@ export function PortfolioPage() {
 
                   <div className="mt-5 space-y-3">
                     <a
-                      href="mailto:mohamed.ahmed.sh004@gmail.com"
+                      href="mailto:mohammed.ahmed.sh004@gmail.com"
                       className="flex items-center gap-3 text-base font-medium text-white transition hover:text-[#df3328]"
                     >
                       <Mail className="h-4 w-4 text-[#df3328]" />
-                      <span>mohamed.ahmed.sh004@gmail.com</span>
+                      <span>mohammed.ahmed.sh004@gmail.com</span>
                     </a>
                     <a
                       href="tel:+201145929213"
