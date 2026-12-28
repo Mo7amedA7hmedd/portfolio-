@@ -982,8 +982,8 @@ export function PortfolioPage() {
                     </div>
 
                     <div className="mt-8">
-                      <div className="relative mx-auto mb-8 h-[240px] w-full max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-[#07090d] sm:h-[340px]">
-                        <Image
+                      <div className="mx-auto mb-8 w-fit overflow-hidden rounded-2xl border border-white/10">
+                        <img
                           src={
                             activeProject === 0
                               ? "/portfolio-/images/projects/smart-spot.jpg"
@@ -992,8 +992,7 @@ export function PortfolioPage() {
                               : "/portfolio-/images/projects/studenthub.jpg"
                           }
                           alt={project.name}
-                          fill
-                          className="object-contain p-2"
+                          className="block max-h-[360px] w-auto object-contain"
                         />
                       </div>
 
