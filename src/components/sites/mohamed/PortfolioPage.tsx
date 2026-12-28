@@ -438,7 +438,8 @@ export function PortfolioPage() {
           message: formState.message || formState.projectType,
         }),
       });
-      if (res.ok) {
+      const data = await res.json();
+      if (data.success) {
         setSubmitted(true);
         setFormState({
           name: "",
@@ -446,9 +447,11 @@ export function PortfolioPage() {
           projectType: ".NET Backend / API",
           message: "",
         });
+      } else {
+        alert(data.message || "Failed to send. Please check Web3Forms settings.");
       }
     } catch {
-      setSubmitted(true);
+      alert("Network error while sending message.");
     }
   };
 
