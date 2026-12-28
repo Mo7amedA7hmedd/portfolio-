@@ -166,14 +166,14 @@ const CONTENT = {
       {
         tag: "2025",
         role: "Cashier",
-        org: "4 Months · Completed 2025",
+        org: "Jan – Apr 2025 (4 Months)",
         detail:
           "Handled daily customer transactions, point-of-sale operations, and cash reconciliation with accuracy.",
       },
       {
         tag: "TRAIN",
         role: "Comprehensive .NET Web Development Track",
-        org: "Route IT Training Center · Cairo",
+        org: "Route IT Training Center · Cairo (Feb – Oct 2025 · 8 Months)",
         detail:
           "Hands-on training in C# Fundamentals, Advanced C#, SQL Server, LINQ, EF Core, and ASP.NET Core Web APIs.",
       },
@@ -352,14 +352,14 @@ const CONTENT = {
       {
         tag: "2025",
         role: "كاشير (Cashier)",
-        org: "4 شهور · انتهى في 2025",
+        org: "يناير – أبريل 2025 (4 شهور)",
         detail:
           "إدارة المعاملات اليومية للعملاء، تشغيل نقاط البيع، ومراجعة الحسابات بدقة.",
       },
       {
         tag: "تدريب",
         role: "مسار تطوير الويب الشامل بـ .NET",
-        org: "Route IT Training Center · القاهرة",
+        org: "Route IT Training Center · القاهرة (فبراير – أكتوبر 2025 · 8 شهور)",
         detail:
           "تدريب عملي على C# و SQL Server و LINQ و EF Core و ASP.NET Core Web APIs.",
       },
