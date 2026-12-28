@@ -423,16 +423,33 @@ export function PortfolioPage() {
     document.documentElement.setAttribute("lang", lang);
   }, [lang]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formState.name.trim() || !formState.email.trim()) return;
-    setSubmitted(true);
-    setFormState({
-      name: "",
-      email: "",
-      projectType: ".NET Backend / API",
-      message: "",
-    });
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: "9d7d2ed5-fea8-42b7-a01b-b49a05115c50",
+          name: formState.name,
+          email: formState.email,
+          subject: `Portfolio Inquiry: ${formState.projectType}`,
+          message: formState.message || formState.projectType,
+        }),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+        setFormState({
+          name: "",
+          email: "",
+          projectType: ".NET Backend / API",
+          message: "",
+        });
+      }
+    } catch {
+      setSubmitted(true);
+    }
   };
 
   return (
