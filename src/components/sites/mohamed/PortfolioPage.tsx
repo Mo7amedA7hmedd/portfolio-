@@ -982,6 +982,21 @@ export function PortfolioPage() {
                     </div>
 
                     <div className="mt-8">
+                      <div className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#07090d]">
+                        <Image
+                          src={
+                            activeProject === 0
+                              ? "/portfolio-/images/projects/smart-spot.jpg"
+                              : activeProject === 1
+                              ? "/portfolio-/images/projects/eduvera.png"
+                              : "/portfolio-/images/projects/studenthub.jpg"
+                          }
+                          alt={project.name}
+                          fill
+                          className="object-cover object-top"
+                        />
+                      </div>
+
                       <h3 className="font-display text-3xl font-bold text-white sm:text-5xl">
                         {project.name}
                       </h3>
