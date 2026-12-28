@@ -32,14 +32,17 @@ const PROJECT_MEDIA = [
   {
     src: "/portfolio-/images/projects/smart-spot.jpg",
     url: "smartspot.app / student-marketplace",
+    liveUrl: null as string | null,
   },
   {
     src: "/portfolio-/images/projects/eduvera.png",
     url: "eduvera.io / unified-academy-portal",
+    liveUrl: null as string | null,
   },
   {
-    src: "/portfolio-/images/projects/studenthub.jpg",
-    url: "studenthub.guide / interactive-portal",
+    src: "/portfolio-/images/projects/studenthub.png",
+    url: "mo7ameda7hmedd.github.io/Student-Hup",
+    liveUrl: "https://mo7ameda7hmedd.github.io/Student-Hup/" as string | null,
   },
 ] as const;
 
@@ -1279,12 +1282,26 @@ export function PortfolioPage() {
                         </button>
                       </div>
 
-                      <h3 className="font-display text-3xl font-bold text-white sm:text-5xl">
-                        {project.name}
-                      </h3>
-                      <p className="mt-2 font-mono text-xs tracking-wider text-zinc-500 sm:hidden">
-                        {project.category}
-                      </p>
+                      <div className="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                          <h3 className="font-display text-3xl font-bold text-white sm:text-5xl">
+                            {project.name}
+                          </h3>
+                          <p className="mt-2 font-mono text-xs tracking-wider text-zinc-500 sm:hidden">
+                            {project.category}
+                          </p>
+                        </div>
+                        {currentMedia.liveUrl && (
+                          <a
+                            href={currentMedia.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-full bg-[#df3328] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-white transition hover:bg-[#981d18]"
+                          >
+                            Live Demo <ArrowUpRight className="h-4 w-4" />
+                          </a>
+                        )}
+                      </div>
 
                       <div className="mt-8 grid grid-cols-1 gap-6 text-sm leading-relaxed md:grid-cols-2">
                         <div className="rounded-2xl border border-white/10 bg-black/30 p-5">
