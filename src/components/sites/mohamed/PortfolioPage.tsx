@@ -102,7 +102,7 @@ const CONTENT = {
         problem:
           "Educational centers often rely on fragmented tools for administration, student tracking, and public enrollment.",
         solution:
-          "Architected a unified 3-portal system (Admin/Teachers, Student Portal, and Public Site) powered by .NET 9 Onion Architecture, React 19, and SignalR.",
+          "Developed the backend of a unified 3-portal system (Admin/Teachers, Student Portal, and Public Site) using .NET 9 Onion Architecture, SignalR, and SQL Server.",
         stack: [".NET 9", "Onion Architecture", "React 19", "SignalR", "SQL Server"],
       },
       {
@@ -152,7 +152,7 @@ const CONTENT = {
       {
         tag: "2026",
         role: "Offline STEM & Programming Instructor",
-        org: "iSchool · Cairo, Egypt (5 Months)",
+        org: "iSchool · Cairo, Egypt (May – November 2026)",
         detail:
           "Taught coding fundamentals, algorithmic problem-solving, and logic building through interactive offline workshops.",
       },
@@ -288,7 +288,7 @@ const CONTENT = {
         problem:
           "تعتمد المراكز التعليمية غالباً على أدوات متفرقة للإدارة ومتابعة الطلاب والتسجيل.",
         solution:
-          "تصميم نظام موحّد من 3 بوابات (الإدارة والمعلمين، بوابة الطالب، والموقع العام) بـ .NET 9 Onion Architecture و React 19 و SignalR.",
+          "تطوير الباك إند لنظام موحّد من 3 بوابات (الإدارة والمعلمين، بوابة الطالب، والموقع العام) بـ .NET 9 Onion Architecture و SignalR و SQL Server.",
         stack: [".NET 9", "Onion Architecture", "React 19", "SignalR", "SQL Server"],
       },
       {
@@ -338,7 +338,7 @@ const CONTENT = {
       {
         tag: "2026",
         role: "مدرب برمجة و STEM",
-        org: "iSchool · القاهرة، مصر (5 شهور)",
+        org: "iSchool · القاهرة، مصر (مايو – نوفمبر 2026)",
         detail:
           "تدريس أساسيات البرمجة وحل المشكلات الخوارزمية وبناء المنطق من خلال ورش عمل تفاعلية.",
       },
