@@ -984,7 +984,7 @@ export function PortfolioPage() {
                 </div>
 
                 {/* Center Hub + SVG Connection Lines + 4 Corner Nodes */}
-                <div className="relative grid grid-cols-1 gap-6 py-8 sm:grid-cols-2 lg:gap-x-52 lg:gap-y-24">
+                <div className="relative grid grid-cols-1 gap-6 py-8 sm:grid-cols-2 lg:gap-x-56 lg:gap-y-28">
                   {/* SVG Dashed Connector Lines (Desktop) */}
                   <svg
                     viewBox="0 0 800 380"
@@ -1075,7 +1075,7 @@ export function PortfolioPage() {
                   <button
                     type="button"
                     onClick={() => setActiveProject(0)}
-                    className={`relative z-10 rounded-2xl border p-5 text-left transition ${
+                    className={`relative z-10 w-full rounded-2xl border p-4 text-left transition lg:w-56 lg:justify-self-start ${
                       activeProject === 0
                         ? "border-[#df3328] bg-[#160b0d] shadow-[0_0_30px_rgba(223,51,40,0.18)]"
                         : "border-white/10 bg-[#0b0d12] hover:border-[#df3328]/50"
@@ -1091,7 +1091,7 @@ export function PortfolioPage() {
                         01
                       </span>
                     </div>
-                    <div className="mt-2 font-display text-xl font-bold text-white">
+                    <div className="mt-1.5 font-display text-lg font-bold text-white">
                       SMART SPOT
                     </div>
                   </button>
@@ -1100,7 +1100,7 @@ export function PortfolioPage() {
                   <button
                     type="button"
                     onClick={() => setActiveProject(1)}
-                    className={`relative z-10 rounded-2xl border p-5 text-left transition ${
+                    className={`relative z-10 w-full rounded-2xl border p-4 text-left transition lg:w-56 lg:justify-self-end ${
                       activeProject === 1
                         ? "border-[#df3328] bg-[#160b0d] shadow-[0_0_30px_rgba(223,51,40,0.18)]"
                         : "border-white/10 bg-[#0b0d12] hover:border-[#df3328]/50"
@@ -1116,7 +1116,7 @@ export function PortfolioPage() {
                         02
                       </span>
                     </div>
-                    <div className="mt-2 font-display text-xl font-bold text-white">
+                    <div className="mt-1.5 font-display text-lg font-bold text-white">
                       EDUVERA
                     </div>
                   </button>
@@ -1125,7 +1125,7 @@ export function PortfolioPage() {
                   <button
                     type="button"
                     onClick={() => setActiveProject(2)}
-                    className={`relative z-10 rounded-2xl border p-5 text-left transition ${
+                    className={`relative z-10 w-full rounded-2xl border p-4 text-left transition lg:w-56 lg:justify-self-start ${
                       activeProject === 2
                         ? "border-[#df3328] bg-[#160b0d] shadow-[0_0_30px_rgba(223,51,40,0.18)]"
                         : "border-white/10 bg-[#0b0d12] hover:border-[#df3328]/50"
@@ -1141,19 +1141,19 @@ export function PortfolioPage() {
                         03
                       </span>
                     </div>
-                    <div className="mt-2 font-display text-xl font-bold text-white">
+                    <div className="mt-1.5 font-display text-lg font-bold text-white">
                       STUDENTHUB
                     </div>
                   </button>
 
                   {/* Node 04: Core Stack */}
-                  <div className="relative z-10 rounded-2xl border border-white/10 bg-[#0b0d12]/90 p-5">
+                  <div className="relative z-10 w-full rounded-2xl border border-white/10 bg-[#0b0d12] p-4 lg:w-56 lg:justify-self-end">
                     <span className="hidden lg:block absolute -top-3 -left-3 h-2 w-2 rounded-full bg-[#df3328] shadow-[0_0_8px_#df3328]" />
                     <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
                       <span>CORE STACK</span>
                       <span className="text-[#df3328]">SYS</span>
                     </div>
-                    <div className="mt-2 font-display text-xl font-bold text-white">
+                    <div className="mt-1.5 font-display text-lg font-bold text-white">
                       .NET &amp; PYTHON
                     </div>
                   </div>
