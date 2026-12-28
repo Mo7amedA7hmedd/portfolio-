@@ -617,6 +617,13 @@ export function PortfolioPage() {
                     {t.exploreWork} <span className="animate-bounce">↓</span>
                   </a>
                   <a
+                    href="/portfolio-/Mohamed-Ahmed-Shawky-CV.pdf"
+                    download="Mohamed-Ahmed-Shawky-CV.pdf"
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--paper)] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[var(--ink)] transition hover:border-[#df3328] hover:text-[#df3328]"
+                  >
+                    Download CV ↓
+                  </a>
+                  <a
                     href="#contact"
                     className="font-mono text-xs font-semibold tracking-wider underline underline-offset-4 transition hover:text-[#df3328]"
                   >
