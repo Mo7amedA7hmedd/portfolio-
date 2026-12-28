@@ -982,7 +982,7 @@ export function PortfolioPage() {
                     </div>
 
                     <div className="mt-8">
-                      <div className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#07090d]">
+                      <div className="relative mx-auto mb-8 h-[240px] w-full max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-[#07090d] sm:h-[340px]">
                         <Image
                           src={
                             activeProject === 0
@@ -993,7 +993,7 @@ export function PortfolioPage() {
                           }
                           alt={project.name}
                           fill
-                          className="object-cover object-top"
+                          className="object-contain p-2"
                         />
                       </div>
 
