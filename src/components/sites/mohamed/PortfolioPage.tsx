@@ -1374,12 +1374,16 @@ export function PortfolioPage() {
                             className={`animate-orbit absolute inset-0 rounded-full border border-dashed ${
                               isDark ? "border-white/20" : "border-[var(--line)]"
                             }`}
-                          />
+                          >
+                            <span className="absolute -top-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#df3328] shadow-[0_0_10px_#df3328]" />
+                          </div>
                           <div
                             className={`animate-orbit-reverse absolute inset-6 rounded-full border ${
-                              isDark ? "border-white/10" : "border-[var(--line)]"
+                              isDark ? "border-white/15" : "border-[var(--line)]"
                             }`}
-                          />
+                          >
+                            <span className="absolute -bottom-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#df3328] shadow-[0_0_10px_#df3328]" />
+                          </div>
                           <div className="animate-breathe flex h-16 w-16 items-center justify-center rounded-full bg-[#df3328] font-mono text-[10px] font-bold tracking-wider text-white shadow-[0_0_24px_rgba(223,51,40,0.6)]">
                             {item.step.split(" ")[0]}
                           </div>
