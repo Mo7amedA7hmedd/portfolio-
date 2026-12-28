@@ -441,6 +441,7 @@ export function PortfolioPage() {
       const data = await res.json();
       if (data.success) {
         setSubmitted(true);
+        setTimeout(() => setSubmitted(false), 4000);
         setFormState({
           name: "",
           email: "",
