@@ -996,14 +996,14 @@ export function PortfolioPage() {
                     <line
                       x1="400"
                       y1="190"
-                      x2="220"
-                      y2="82"
+                      x2="270"
+                      y2="110"
                       stroke={
                         activeProject === 0
                           ? "#df3328"
-                          : "rgba(223,51,40,0.28)"
+                          : "rgba(223,51,40,0.3)"
                       }
-                      strokeWidth={activeProject === 0 ? "1.8" : "1.1"}
+                      strokeWidth={activeProject === 0 ? "1.6" : "1.1"}
                       strokeDasharray="6 6"
                       className="animate-dash-flow"
                     />
@@ -1011,14 +1011,14 @@ export function PortfolioPage() {
                     <line
                       x1="400"
                       y1="190"
-                      x2="580"
-                      y2="82"
+                      x2="530"
+                      y2="110"
                       stroke={
                         activeProject === 1
                           ? "#df3328"
-                          : "rgba(223,51,40,0.28)"
+                          : "rgba(223,51,40,0.3)"
                       }
-                      strokeWidth={activeProject === 1 ? "1.8" : "1.1"}
+                      strokeWidth={activeProject === 1 ? "1.6" : "1.1"}
                       strokeDasharray="6 6"
                       className="animate-dash-flow"
                     />
@@ -1026,14 +1026,14 @@ export function PortfolioPage() {
                     <line
                       x1="400"
                       y1="190"
-                      x2="220"
-                      y2="298"
+                      x2="270"
+                      y2="270"
                       stroke={
                         activeProject === 2
                           ? "#df3328"
-                          : "rgba(223,51,40,0.28)"
+                          : "rgba(223,51,40,0.3)"
                       }
-                      strokeWidth={activeProject === 2 ? "1.8" : "1.1"}
+                      strokeWidth={activeProject === 2 ? "1.6" : "1.1"}
                       strokeDasharray="6 6"
                       className="animate-dash-flow"
                     />
@@ -1041,9 +1041,9 @@ export function PortfolioPage() {
                     <line
                       x1="400"
                       y1="190"
-                      x2="580"
-                      y2="298"
-                      stroke="rgba(255,255,255,0.18)"
+                      x2="530"
+                      y2="270"
+                      stroke="rgba(223,51,40,0.22)"
                       strokeWidth="1.1"
                       strokeDasharray="6 6"
                       className="animate-dash-flow"
@@ -1077,8 +1077,8 @@ export function PortfolioPage() {
                     onClick={() => setActiveProject(0)}
                     className={`relative z-10 rounded-2xl border p-5 text-left transition ${
                       activeProject === 0
-                        ? "border-[#df3328] bg-[#df3328]/10 shadow-[0_0_30px_rgba(223,51,40,0.18)]"
-                        : "border-white/10 bg-[#0b0d12]/90 hover:border-[#df3328]/50"
+                        ? "border-[#df3328] bg-[#160b0d] shadow-[0_0_30px_rgba(223,51,40,0.18)]"
+                        : "border-white/10 bg-[#0b0d12] hover:border-[#df3328]/50"
                     }`}
                   >
                     <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
@@ -1101,8 +1101,8 @@ export function PortfolioPage() {
                     onClick={() => setActiveProject(1)}
                     className={`relative z-10 rounded-2xl border p-5 text-left transition ${
                       activeProject === 1
-                        ? "border-[#df3328] bg-[#df3328]/10 shadow-[0_0_30px_rgba(223,51,40,0.18)]"
-                        : "border-white/10 bg-[#0b0d12]/90 hover:border-[#df3328]/50"
+                        ? "border-[#df3328] bg-[#160b0d] shadow-[0_0_30px_rgba(223,51,40,0.18)]"
+                        : "border-white/10 bg-[#0b0d12] hover:border-[#df3328]/50"
                     }`}
                   >
                     <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
@@ -1125,8 +1125,8 @@ export function PortfolioPage() {
                     onClick={() => setActiveProject(2)}
                     className={`relative z-10 rounded-2xl border p-5 text-left transition ${
                       activeProject === 2
-                        ? "border-[#df3328] bg-[#df3328]/10 shadow-[0_0_30px_rgba(223,51,40,0.18)]"
-                        : "border-white/10 bg-[#0b0d12]/90 hover:border-[#df3328]/50"
+                        ? "border-[#df3328] bg-[#160b0d] shadow-[0_0_30px_rgba(223,51,40,0.18)]"
+                        : "border-white/10 bg-[#0b0d12] hover:border-[#df3328]/50"
                     }`}
                   >
                     <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
