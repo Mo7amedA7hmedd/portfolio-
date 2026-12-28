@@ -563,7 +563,7 @@ export function PortfolioPage() {
                   className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-2xl border border-[var(--line)] bg-[var(--paper)] shadow-2xl transition-transform duration-150 ease-out"
                 >
                   <Image
-                    src="/images/portrait.jpg"
+                    src="/portfolio-/images/portrait.jpg"
                     alt="Mohamed Ahmed Shawky"
                     fill
                     priority
@@ -1314,7 +1314,7 @@ export function PortfolioPage() {
               <div className="flex flex-col gap-6 lg:col-span-5">
                 <div className="relative h-[380px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#111] sm:h-[420px]">
                   <Image
-                    src="/images/portrait.jpg"
+                    src="/portfolio-/images/portrait.jpg"
                     alt="Mohamed Ahmed Shawky"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
