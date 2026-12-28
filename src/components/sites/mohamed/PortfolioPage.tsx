@@ -22,6 +22,7 @@ import { LiveClock } from "./LiveClock";
 import { AnimatedCounter } from "./AnimatedCounter";
 import { CapabilityVisual } from "./CapabilityVisuals";
 import { ScrollReveal } from "./ScrollReveal";
+import { Preloader } from "./Preloader";
 
 type Lang = "en" | "ar";
 type Theme = "light" | "dark";
@@ -552,6 +553,9 @@ export function PortfolioPage() {
         lang === "ar" ? "font-[var(--font-arabic)]" : ""
       }`}
     >
+      {/* Welcome Preloader Splash */}
+      <Preloader />
+
       {/* Top Scroll Progress Indicator */}
       <div
         aria-hidden="true"
