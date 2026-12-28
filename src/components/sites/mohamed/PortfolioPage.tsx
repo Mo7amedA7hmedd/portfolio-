@@ -427,16 +427,16 @@ export function PortfolioPage() {
     e.preventDefault();
     if (!formState.name.trim() || !formState.email.trim()) return;
     try {
+      const formData = new FormData();
+      formData.append("access_key", "9d7d2ed5-fea8-42b7-a01b-b49a05115c50");
+      formData.append("name", formState.name);
+      formData.append("email", formState.email);
+      formData.append("subject", `Portfolio Inquiry: ${formState.projectType}`);
+      formData.append("message", formState.message || formState.projectType);
+
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: "9d7d2ed5-fea8-42b7-a01b-b49a05115c50",
-          name: formState.name,
-          email: formState.email,
-          subject: `Portfolio Inquiry: ${formState.projectType}`,
-          message: formState.message || formState.projectType,
-        }),
+        body: formData,
       });
       const data = await res.json();
       if (data.success) {
@@ -449,10 +449,14 @@ export function PortfolioPage() {
           message: "",
         });
       } else {
-        alert(data.message || "Failed to send. Please check Web3Forms settings.");
+        alert(data.message || "Failed to send. Please try again.");
       }
     } catch {
-      alert("Network error while sending message.");
+      const subject = encodeURIComponent(`Portfolio Inquiry: ${formState.projectType}`);
+      const body = encodeURIComponent(
+        `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`
+      );
+      window.location.href = `mailto:mohamed.ahmed.sh004@gmail.com?subject=${subject}&body=${body}`;
     }
   };
 
