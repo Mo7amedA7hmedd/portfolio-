@@ -44,6 +44,11 @@ const PROJECT_MEDIA = [
     url: "mo7ameda7hmedd.github.io/Student-Hup",
     liveUrl: "https://mo7ameda7hmedd.github.io/Student-Hup/" as string | null,
   },
+  {
+    src: "/portfolio-/images/projects/routery.jpg",
+    url: "localhost:5173 / routery-dashboard",
+    liveUrl: null as string | null,
+  },
 ] as const;
 
 const CONTENT = {
@@ -67,7 +72,7 @@ const CONTENT = {
     aboutBio:
       "I'm a Computer Science Junior at the Arab Open University (AOU) with a strong foundation in Software Engineering and backend development. Alongside my studies, I work as an Offline STEM & Programming Instructor at iSchool, helping students master algorithmic thinking and real-world coding.",
     stats: [
-      { value: 3, suffix: "", label: "Shipped Projects" },
+      { value: 4, suffix: "", label: "Shipped Projects" },
       { value: 10, suffix: "+", label: "Core Techs" },
       { value: 2026, suffix: "", label: "Portfolio" },
     ],
@@ -140,6 +145,17 @@ const CONTENT = {
         solution:
           "Created a responsive bilingual web app featuring dark/light themes, instant live search, and one-click PDF export.",
         stack: ["HTML5", "CSS3", "JavaScript", "html2canvas", "jsPDF"],
+      },
+      {
+        num: "04",
+        name: "Routery",
+        badge: "Network Security System",
+        category: "Local Smart Wi-Fi Management & Protection",
+        problem:
+          "Home routers lack per-device data tracking, mobile speed limits (QoS), daily/monthly quotas, flexible site blocking, and show modern phones as random MAC addresses with no names.",
+        solution:
+          "Built a 4-layer local Windows system: a bilingual React dashboard with privacy masking, a Node.js + SQLite + Socket.IO server with rules engine and parental timers, an isolated Windows Service secured with JWT, and a Python Scapy agent enforcing blocking, Token Bucket throttling, and DNS / TLS SNI filtering.",
+        stack: ["React + TS", "Node.js", "SQLite", "Socket.IO", "Python Scapy", "Windows Service"],
       },
     ],
     stackLabel: "[ 04 — STACK & FLOW ]",
@@ -260,7 +276,7 @@ const CONTENT = {
     aboutBio:
       "طالب في كلية علوم الحاسب بالجامعة العربية المفتوحة (AOU) ولدي أساس قوي في هندسة البرمجيات وتطوير الباك إند. أعمل كمدرب برمجة و STEM في iSchool لمساعدة الطلاب على إتقان التفكير الخوارزمي والبرمجة العملية.",
     stats: [
-      { value: 3, suffix: "", label: "مشاريع مكتملة" },
+      { value: 4, suffix: "", label: "مشاريع مكتملة" },
       { value: 10, suffix: "+", label: "تقنيات أساسية" },
       { value: 2026, suffix: "", label: "بورتفوليو" },
     ],
@@ -333,6 +349,17 @@ const CONTENT = {
         solution:
           "تطوير تطبيق ويب متجاوب يدعم الوضع الليلي والنهاري، والبحث الفوري، وتصدير ملفات PDF.",
         stack: ["HTML5", "CSS3", "JavaScript", "html2canvas", "jsPDF"],
+      },
+      {
+        num: "04",
+        name: "Routery (راوتري)",
+        badge: "نظام حماية شبكات",
+        category: "إدارة وحماية شبكات الواي فاي المنزلية محلياً",
+        problem:
+          "الراوترات المنزلية لا توفر تتبع استهلاك الباقة لكل جهاز، ولا تحديد سرعة (QoS)، ولا حصص جيجات يومية/شهرية، ولا حجب مرن للمواقع، وتظهر الموبايلات بعناوين MAC عشوائية بدون أسماء.",
+        solution:
+          "بناء منظومة محلية على Windows من 4 طبقات: واجهة React ثنائية اللغة بدرع خصوصية، خادم Node.js + SQLite + Socket.IO بمحرك قواعد ورقابة أبوية، خدمة Windows معزولة بمصادقة JWT، ووكيل Python Scapy لقطع الإنترنت وتبطيء السرعة وفلترة DNS و TLS SNI.",
+        stack: ["React + TS", "Node.js", "SQLite", "Socket.IO", "Python Scapy", "Windows Service"],
       },
     ],
     stackLabel: "[ 04 — التقنيات ]",
