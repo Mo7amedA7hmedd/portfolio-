@@ -1494,10 +1494,9 @@ export function PortfolioPage() {
         {/* 8. JOURNEY & MILESTONES SECTION */}
         <section
           id="journey"
-          className="relative overflow-hidden border-t border-[var(--line)] py-20 lg:py-28"
+          className="border-t border-[var(--line)] py-20 lg:py-28"
         >
-          <SignalRainCanvas density={36} className="opacity-65" />
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <ScrollReveal>
               <div className="mb-10 flex items-center justify-between font-mono text-xs tracking-[0.2em] text-[#df3328]">
                 <span>{t.journeyLabel}</span>
