@@ -256,6 +256,12 @@ const CONTENT = {
         period: "2025 – PRESENT",
         desc: "Student Member — participating in technical sessions, Microsoft ecosystem workshops, and developer community events.",
       },
+      {
+        num: "03",
+        title: "Build with AI: Masr Edition",
+        period: "2026",
+        desc: "Workshop Participant — exploring emerging AI technologies and practical configurations.",
+      },
     ],
     contactLabel: "[ 06 — CONTACT ]",
     getInTouch: "Get In Touch",
@@ -453,6 +459,12 @@ const CONTENT = {
         title: "Microsoft Student Club",
         period: "2025 – الآن",
         desc: "عضو في النادي الطلابي — المشاركة في الورش التقنية وفعاليات مجتمع مطوري مايكروسوفت.",
+      },
+      {
+        num: "03",
+        title: "Build with AI: Masr Edition",
+        period: "2026",
+        desc: "مشارك في ورشة العمل — استكشاف تقنيات الذكاء الاصطناعي الحديثة.",
       },
     ],
     contactLabel: "[ 06 — تواصل معي ]",
@@ -1531,45 +1543,47 @@ export function PortfolioPage() {
                   Credentials backed by applied work.
                 </p>
               </div>
-              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-                {t.milestones.map((m, idx) => {
-                  const isLast = idx === t.milestones.length - 1;
-                  return (
-                    <div
-                      key={m.num}
-                      className={`flex min-h-[180px] flex-col justify-between rounded-2xl border p-7 transition duration-300 hover:-translate-y-1 ${
-                        isLast
-                          ? "border-white/10 bg-[#0a0a0b] text-white hover:border-[#df3328]/50"
-                          : "border-[var(--line)] bg-[var(--paper)] hover:border-[#df3328]"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between font-mono text-xs">
-                        <span className="font-semibold text-[#df3328]">
-                          {m.num}
-                        </span>
-                        <span
-                          className={
-                            isLast ? "text-zinc-500" : "text-[var(--muted)]"
-                          }
-                        >
-                          {m.period}
-                        </span>
+              <div className="mt-6 overflow-hidden">
+                <div className="animate-marquee flex w-max gap-5 hover:[animation-play-state:paused]">
+                  {[...t.milestones, ...t.milestones].map((m, idx) => {
+                    const isLast = (idx % t.milestones.length) === t.milestones.length - 1;
+                    return (
+                      <div
+                        key={`${m.num}-${idx}`}
+                        className={`flex min-h-[180px] w-[300px] shrink-0 flex-col justify-between rounded-2xl border p-7 transition duration-300 hover:-translate-y-1 sm:w-[340px] ${
+                          isLast
+                            ? "border-white/10 bg-[#0a0a0b] text-white hover:border-[#df3328]/50"
+                            : "border-[var(--line)] bg-[var(--paper)] hover:border-[#df3328]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between font-mono text-xs">
+                          <span className="font-semibold text-[#df3328]">
+                            {m.num}
+                          </span>
+                          <span
+                            className={
+                              isLast ? "text-zinc-500" : "text-[var(--muted)]"
+                            }
+                          >
+                            {m.period}
+                          </span>
+                        </div>
+                        <div className="mt-8">
+                          <h4 className="font-display text-2xl font-bold uppercase">
+                            {m.title}
+                          </h4>
+                          <p
+                            className={`mt-2 text-sm ${
+                              isLast ? "text-zinc-400" : "text-[var(--muted)]"
+                            }`}
+                          >
+                            {m.desc}
+                          </p>
+                        </div>
                       </div>
-                      <div className="mt-8">
-                        <h4 className="font-display text-2xl font-bold uppercase">
-                          {m.title}
-                        </h4>
-                        <p
-                          className={`mt-2 text-sm ${
-                            isLast ? "text-zinc-400" : "text-[var(--muted)]"
-                          }`}
-                        >
-                          {m.desc}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
 
               {/* Scrolling Certificates Row */}
