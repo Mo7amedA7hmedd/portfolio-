@@ -215,17 +215,17 @@ const CONTENT = {
     journey: [
       {
         tag: "2026",
+        role: "B.Sc. in Computer Science",
+        org: "Arab Open University (AOU)",
+        detail:
+          "Completed OOP, Software Engineering, Data Analysis, Computer Architecture, and Computer Graphics.",
+      },
+      {
+        tag: "2026",
         role: "Offline STEM & Programming Instructor",
         org: "iSchool · Cairo, Egypt (May – November 2026)",
         detail:
           "Taught coding fundamentals, algorithmic problem-solving, and logic building through interactive offline workshops.",
-      },
-      {
-        tag: "2026",
-        role: "B.Sc. in Computer Science (Junior)",
-        org: "Arab Open University (AOU)",
-        detail:
-          "Completed OOP, Software Engineering, Data Analysis, Computer Architecture, and Computer Graphics.",
       },
       {
         tag: "2025",
@@ -419,17 +419,17 @@ const CONTENT = {
     journey: [
       {
         tag: "2026",
+        role: "بكالوريوس علوم الحاسب",
+        org: "الجامعة العربية المفتوحة (AOU)",
+        detail:
+          "إتمام مواد البرمجة كائنية التوجه، هندسة البرمجيات، تحليل البيانات، ومعمارية الحاسب.",
+      },
+      {
+        tag: "2026",
         role: "مدرب برمجة و STEM",
         org: "iSchool · القاهرة، مصر (مايو – نوفمبر 2026)",
         detail:
           "تدريس أساسيات البرمجة وحل المشكلات الخوارزمية وبناء المنطق من خلال ورش عمل تفاعلية.",
-      },
-      {
-        tag: "2026",
-        role: "بكالوريوس علوم الحاسب (Junior)",
-        org: "الجامعة العربية المفتوحة (AOU)",
-        detail:
-          "إتمام مواد البرمجة كائنية التوجه، هندسة البرمجيات، تحليل البيانات، ومعمارية الحاسب.",
       },
       {
         tag: "2025",
