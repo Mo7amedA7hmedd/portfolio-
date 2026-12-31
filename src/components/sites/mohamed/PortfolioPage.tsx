@@ -813,33 +813,31 @@ export function PortfolioPage() {
                   {lang === "ar" ? "اضغط للتكبير" : "Click to view"}
                 </span>
               </div>
-              <div className="mt-5 overflow-hidden">
-                <div className="animate-marquee flex w-max gap-5 hover:[animation-play-state:paused]">
-                  {[...CERTIFICATES, ...CERTIFICATES].map((cert, idx) => (
-                    <button
-                      key={`${cert.src}-${idx}`}
-                      type="button"
-                      onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
-                      className="group w-[260px] shrink-0 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328] sm:w-[300px]"
-                    >
-                      <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
-                        <img
-                          src={cert.src}
-                          alt={cert.title}
-                          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="p-4">
-                        <h4 className="font-display text-sm font-bold line-clamp-1">
-                          {cert.title}
-                        </h4>
-                        <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
-                          {cert.issuer}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {CERTIFICATES.map((cert) => (
+                  <button
+                    key={cert.src}
+                    type="button"
+                    onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
+                    className="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328]"
+                  >
+                    <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
+                      <img
+                        src={cert.src}
+                        alt={cert.title}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-4">
+                      <h4 className="font-display text-sm font-bold line-clamp-1">
+                        {cert.title}
+                      </h4>
+                      <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
+                        {cert.issuer}
+                      </p>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
@@ -1001,33 +999,31 @@ export function PortfolioPage() {
                   {lang === "ar" ? "اضغط للتكبير" : "Click to view"}
                 </span>
               </div>
-              <div className="mt-5 overflow-hidden">
-                <div className="animate-marquee flex w-max gap-5 hover:[animation-play-state:paused]">
-                  {[...CERTIFICATES, ...CERTIFICATES].map((cert, idx) => (
-                    <button
-                      key={`${cert.src}-${idx}`}
-                      type="button"
-                      onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
-                      className="group w-[260px] shrink-0 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328] sm:w-[300px]"
-                    >
-                      <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
-                        <img
-                          src={cert.src}
-                          alt={cert.title}
-                          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="p-4">
-                        <h4 className="font-display text-sm font-bold line-clamp-1">
-                          {cert.title}
-                        </h4>
-                        <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
-                          {cert.issuer}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {CERTIFICATES.map((cert) => (
+                  <button
+                    key={cert.src}
+                    type="button"
+                    onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
+                    className="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328]"
+                  >
+                    <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
+                      <img
+                        src={cert.src}
+                        alt={cert.title}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-4">
+                      <h4 className="font-display text-sm font-bold line-clamp-1">
+                        {cert.title}
+                      </h4>
+                      <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
+                        {cert.issuer}
+                      </p>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
@@ -1493,33 +1489,31 @@ export function PortfolioPage() {
                   {lang === "ar" ? "اضغط للتكبير" : "Click to view"}
                 </span>
               </div>
-              <div className="mt-5 overflow-hidden">
-                <div className="animate-marquee flex w-max gap-5 hover:[animation-play-state:paused]">
-                  {[...CERTIFICATES, ...CERTIFICATES].map((cert, idx) => (
-                    <button
-                      key={`${cert.src}-${idx}`}
-                      type="button"
-                      onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
-                      className="group w-[260px] shrink-0 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328] sm:w-[300px]"
-                    >
-                      <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
-                        <img
-                          src={cert.src}
-                          alt={cert.title}
-                          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="p-4">
-                        <h4 className="font-display text-sm font-bold line-clamp-1">
-                          {cert.title}
-                        </h4>
-                        <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
-                          {cert.issuer}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {CERTIFICATES.map((cert) => (
+                  <button
+                    key={cert.src}
+                    type="button"
+                    onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
+                    className="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328]"
+                  >
+                    <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
+                      <img
+                        src={cert.src}
+                        alt={cert.title}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-4">
+                      <h4 className="font-display text-sm font-bold line-clamp-1">
+                        {cert.title}
+                      </h4>
+                      <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
+                        {cert.issuer}
+                      </p>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
@@ -1623,33 +1617,31 @@ export function PortfolioPage() {
                   {lang === "ar" ? "اضغط للتكبير" : "Click to view"}
                 </span>
               </div>
-              <div className="mt-5 overflow-hidden">
-                <div className="animate-marquee flex w-max gap-5 hover:[animation-play-state:paused]">
-                  {[...CERTIFICATES, ...CERTIFICATES].map((cert, idx) => (
-                    <button
-                      key={`${cert.src}-${idx}`}
-                      type="button"
-                      onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
-                      className="group w-[260px] shrink-0 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328] sm:w-[300px]"
-                    >
-                      <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
-                        <img
-                          src={cert.src}
-                          alt={cert.title}
-                          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="p-4">
-                        <h4 className="font-display text-sm font-bold line-clamp-1">
-                          {cert.title}
-                        </h4>
-                        <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
-                          {cert.issuer}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {CERTIFICATES.map((cert) => (
+                  <button
+                    key={cert.src}
+                    type="button"
+                    onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
+                    className="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328]"
+                  >
+                    <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
+                      <img
+                        src={cert.src}
+                        alt={cert.title}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-4">
+                      <h4 className="font-display text-sm font-bold line-clamp-1">
+                        {cert.title}
+                      </h4>
+                      <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
+                        {cert.issuer}
+                      </p>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
@@ -1759,33 +1751,31 @@ export function PortfolioPage() {
                   {lang === "ar" ? "اضغط للتكبير" : "Click to view"}
                 </span>
               </div>
-              <div className="mt-5 overflow-hidden">
-                <div className="animate-marquee flex w-max gap-5 hover:[animation-play-state:paused]">
-                  {[...CERTIFICATES, ...CERTIFICATES].map((cert, idx) => (
-                    <button
-                      key={`${cert.src}-${idx}`}
-                      type="button"
-                      onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
-                      className="group w-[260px] shrink-0 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328] sm:w-[300px]"
-                    >
-                      <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
-                        <img
-                          src={cert.src}
-                          alt={cert.title}
-                          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="p-4">
-                        <h4 className="font-display text-sm font-bold line-clamp-1">
-                          {cert.title}
-                        </h4>
-                        <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
-                          {cert.issuer}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {CERTIFICATES.map((cert) => (
+                  <button
+                    key={cert.src}
+                    type="button"
+                    onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
+                    className="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328]"
+                  >
+                    <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
+                      <img
+                        src={cert.src}
+                        alt={cert.title}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-4">
+                      <h4 className="font-display text-sm font-bold line-clamp-1">
+                        {cert.title}
+                      </h4>
+                      <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
+                        {cert.issuer}
+                      </p>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
@@ -1997,33 +1987,31 @@ export function PortfolioPage() {
                   {lang === "ar" ? "اضغط للتكبير" : "Click to view"}
                 </span>
               </div>
-              <div className="mt-5 overflow-hidden">
-                <div className="animate-marquee flex w-max gap-5 hover:[animation-play-state:paused]">
-                  {[...CERTIFICATES, ...CERTIFICATES].map((cert, idx) => (
-                    <button
-                      key={`${cert.src}-${idx}`}
-                      type="button"
-                      onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
-                      className="group w-[260px] shrink-0 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328] sm:w-[300px]"
-                    >
-                      <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
-                        <img
-                          src={cert.src}
-                          alt={cert.title}
-                          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="p-4">
-                        <h4 className="font-display text-sm font-bold line-clamp-1">
-                          {cert.title}
-                        </h4>
-                        <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
-                          {cert.issuer}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {CERTIFICATES.map((cert) => (
+                  <button
+                    key={cert.src}
+                    type="button"
+                    onClick={() => setCertLightbox({ title: cert.title, src: cert.src })}
+                    className="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] text-left transition hover:-translate-y-1 hover:border-[#df3328]"
+                  >
+                    <div className="aspect-[16/11] w-full overflow-hidden bg-black/10">
+                      <img
+                        src={cert.src}
+                        alt={cert.title}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-4">
+                      <h4 className="font-display text-sm font-bold line-clamp-1">
+                        {cert.title}
+                      </h4>
+                      <p className="mt-1 font-mono text-[10px] text-[var(--muted)]">
+                        {cert.issuer}
+                      </p>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
