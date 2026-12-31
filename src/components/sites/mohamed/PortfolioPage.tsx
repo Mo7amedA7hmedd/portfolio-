@@ -248,7 +248,7 @@ const CONTENT = {
         num: "01",
         title: "InnovateX Student Club (AOU)",
         period: "2025 – PRESENT",
-        desc: "Student Community Member — engaging in peer-support events and computer science activities.",
+        desc: "Mentor (Tech Team) — guiding students in technical sessions, peer-support events, and computer science activities.",
       },
       {
         num: "02",
@@ -452,7 +452,7 @@ const CONTENT = {
         num: "01",
         title: "نادي InnovateX الطلابي (AOU)",
         period: "2025 – الآن",
-        desc: "عضو مجتمع طلابي — المشاركة في الفعاليات والأنشطة التقنية لعلوم الحاسب.",
+        desc: "Mentor (Tech Team) — إرشاد الطلاب في الورش التقنية والفعاليات والأنشطة البرمجية.",
       },
       {
         num: "02",
