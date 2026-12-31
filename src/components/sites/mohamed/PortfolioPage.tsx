@@ -254,7 +254,7 @@ const CONTENT = {
         num: "02",
         title: "Microsoft Student Club",
         period: "2025 – PRESENT",
-        desc: "Student Member — participating in technical sessions, Microsoft ecosystem workshops, and developer community events.",
+        desc: "HR Member — managing member recruitment, team coordination, and student community events.",
       },
       {
         num: "03",
@@ -458,7 +458,7 @@ const CONTENT = {
         num: "02",
         title: "Microsoft Student Club",
         period: "2025 – الآن",
-        desc: "عضو في النادي الطلابي — المشاركة في الورش التقنية وفعاليات مجتمع مطوري مايكروسوفت.",
+        desc: "عضو فريق الموارد البشرية (HR) — إدارة استقطاب الأعضاء، تنسيق الفرق، وتنظيم الفعاليات الطلابية.",
       },
       {
         num: "03",
