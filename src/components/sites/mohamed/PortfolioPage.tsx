@@ -1210,7 +1210,7 @@ export function PortfolioPage() {
                       <span className="text-[#df3328]">SYS</span>
                     </div>
                     <div className="mt-1.5 font-display text-lg font-bold text-white">
-                      .NET &amp; PYTHON
+                      C# &amp; .NET
                     </div>
                   </div>
                 </div>
