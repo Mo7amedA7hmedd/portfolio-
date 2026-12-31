@@ -91,7 +91,7 @@ const CONTENT = {
     contactMe: "Contact Me",
     aboutLabel: "[ 01 — ABOUT ]",
     profileLabel: "Profile",
-    aboutTitle: "CS Junior. .NET & Python Builder. STEM Instructor.",
+    aboutTitle: "CS Junior. C# & .NET Developer. STEM Instructor.",
     aboutBio:
       "I'm a Computer Science Junior at the Arab Open University (AOU) with a strong foundation in Software Engineering and backend development. Alongside my studies, I work as an Offline STEM & Programming Instructor at iSchool, helping students master algorithmic thinking and real-world coding.",
     stats: [
@@ -295,7 +295,7 @@ const CONTENT = {
     contactMe: "تواصل معي",
     aboutLabel: "[ 01 — نبذة عني ]",
     profileLabel: "الملف الشخصي",
-    aboutTitle: "طالب علوم حاسب. مطور .NET و Python. مدرب STEM.",
+    aboutTitle: "طالب علوم حاسب. مطور C# و .NET. مدرب STEM.",
     aboutBio:
       "طالب في كلية علوم الحاسب بالجامعة العربية المفتوحة (AOU) ولدي أساس قوي في هندسة البرمجيات وتطوير الباك إند. أعمل كمدرب برمجة و STEM في iSchool لمساعدة الطلاب على إتقان التفكير الخوارزمي والبرمجة العملية.",
     stats: [
@@ -830,7 +830,7 @@ export function PortfolioPage() {
                     {t.profileLabel}
                   </div>
                   <p className="mt-2 text-sm text-zinc-400">
-                    CS Junior. .NET &amp; Python Builder. STEM Instructor.
+                    CS Junior. C# &amp; .NET Developer. STEM Instructor.
                   </p>
                 </div>
 
