@@ -24,12 +24,12 @@ export function LiveClock() {
   }, []);
 
   return (
-    <div className="flex flex-col items-end font-mono text-xs tracking-wider text-zinc-400">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-emerald-400/80">
+    <div className="flex flex-col items-end font-mono text-xs tracking-wider text-[var(--muted)]">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-[#df3328]">
         CAIRO · LOCAL TIME
       </span>
-      <span className="mt-1 text-sm font-medium text-zinc-100 tabular-nums">
-        {time} <span className="text-zinc-500">GMT+2</span>
+      <span className="mt-1 text-sm font-semibold text-[var(--ink)] tabular-nums">
+        {time} <span className="text-[var(--muted)]">GMT+2</span>
       </span>
     </div>
   );
