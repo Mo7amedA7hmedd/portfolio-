@@ -49,6 +49,16 @@ const PROJECT_MEDIA = [
     url: "localhost:5173 / routery-dashboard",
     liveUrl: null as string | null,
   },
+  {
+    src: "/portfolio-/images/projects/ecommerce-api.png",
+    url: "localhost:5213 / swagger",
+    liveUrl: null as string | null,
+  },
+  {
+    src: "/portfolio-/images/projects/route-fitness.jpg",
+    url: "route-fitness / admin-portal",
+    liveUrl: null as string | null,
+  },
 ] as const;
 
 const CERTIFICATES = [
@@ -95,7 +105,7 @@ const CONTENT = {
     aboutBio:
       "I'm a Computer Science Junior at the Arab Open University (AOU) with a strong foundation in Software Engineering and backend development. Alongside my studies, I work as an Offline STEM & Programming Instructor at iSchool, helping students master algorithmic thinking and real-world coding.",
     stats: [
-      { value: 4, suffix: "", label: "Shipped Projects" },
+      { value: 6, suffix: "", label: "Shipped Projects" },
       { value: 10, suffix: "+", label: "Core Techs" },
       { value: 2026, suffix: "", label: "Portfolio" },
     ],
@@ -179,6 +189,28 @@ const CONTENT = {
         solution:
           "Built a 4-layer local Windows system: a bilingual React dashboard with privacy masking, a Node.js + SQLite + Socket.IO server with rules engine and parental timers, an isolated Windows Service secured with JWT, and a Python Scapy agent enforcing blocking, Token Bucket throttling, and DNS / TLS SNI filtering.",
         stack: ["React + TS", "Node.js", "SQLite", "Socket.IO", "Python Scapy", "Windows Service"],
+      },
+      {
+        num: "05",
+        name: "Ecommerce.API",
+        badge: "Route IT Course Project",
+        category: "ASP.NET Core RESTful Web API",
+        problem:
+          "E-commerce backends require secure user authentication, address management, and fast shopping basket operations with clean API documentation.",
+        solution:
+          "Built a layered ASP.NET Core Web API with Swagger/OpenAPI, JWT Authentication (Login, Register, Email Check, Address), and Redis/EF Core Basket endpoints.",
+        stack: ["C#", "ASP.NET Core Web API", "EF Core", "SQL Server", "JWT", "Swagger"],
+      },
+      {
+        num: "06",
+        name: "Route Fitness",
+        badge: "Route IT Course Project",
+        category: "Gym Management System",
+        problem:
+          "Fitness centers need a centralized admin dashboard to manage memberships, trainers, and daily gym operations securely.",
+        solution:
+          "Developed a full-stack Gym Management System using ASP.NET Core MVC & SQL Server featuring secure Admin Authentication, member tracking, and trainer management.",
+        stack: ["C#", "ASP.NET Core MVC", "EF Core", "SQL Server", "Identity Auth"],
       },
     ],
     stackLabel: "[ 04 — STACK & FLOW ]",
@@ -299,7 +331,7 @@ const CONTENT = {
     aboutBio:
       "طالب في كلية علوم الحاسب بالجامعة العربية المفتوحة (AOU) ولدي أساس قوي في هندسة البرمجيات وتطوير الباك إند. أعمل كمدرب برمجة و STEM في iSchool لمساعدة الطلاب على إتقان التفكير الخوارزمي والبرمجة العملية.",
     stats: [
-      { value: 4, suffix: "", label: "مشاريع مكتملة" },
+      { value: 6, suffix: "", label: "مشاريع مكتملة" },
       { value: 10, suffix: "+", label: "تقنيات أساسية" },
       { value: 2026, suffix: "", label: "بورتفوليو" },
     ],
@@ -383,6 +415,28 @@ const CONTENT = {
         solution:
           "بناء منظومة محلية على Windows من 4 طبقات: واجهة React ثنائية اللغة بدرع خصوصية، خادم Node.js + SQLite + Socket.IO بمحرك قواعد ورقابة أبوية، خدمة Windows معزولة بمصادقة JWT، ووكيل Python Scapy لقطع الإنترنت وتبطيء السرعة وفلترة DNS و TLS SNI.",
         stack: ["React + TS", "Node.js", "SQLite", "Socket.IO", "Python Scapy", "Windows Service"],
+      },
+      {
+        num: "05",
+        name: "Ecommerce.API",
+        badge: "مشروع كورس Route IT",
+        category: "واجهة برمجية للمتاجر الإلكترونية (Web API)",
+        problem:
+          "تحتاج المتاجر الإلكترونية إلى نظام باك إند آمن لإدارة حسابات المستخدمين والعناوين وسلة المشتريات بسرعة وتوثيق واضح.",
+        solution:
+          "تطوير ASP.NET Core Web API متكامل مع توثيق Swagger، ومصادقة JWT (تسجيل الدخول، إنشاء حساب، إدارة العناوين)، ونقاط نهاية لإدارة السلة.",
+        stack: ["C#", "ASP.NET Core Web API", "EF Core", "SQL Server", "JWT", "Swagger"],
+      },
+      {
+        num: "06",
+        name: "Route Fitness",
+        badge: "مشروع كورس Route IT",
+        category: "نظام إدارة الصالات الرياضية (Gym)",
+        problem:
+          "تحتاج الصالات الرياضية إلى لوحة تحكم مركزية لإدارة الاشتراكات والمدربين والعمليات اليومية بأمان.",
+        solution:
+          "بناء نظام إدارة صالات رياضية بـ ASP.NET Core MVC و SQL Server يتضمن تسجيل دخول آمن للإدارة، متابعة الأعضاء، وإدارة المدربين.",
+        stack: ["C#", "ASP.NET Core MVC", "EF Core", "SQL Server", "Identity Auth"],
       },
     ],
     stackLabel: "[ 04 — التقنيات ]",
